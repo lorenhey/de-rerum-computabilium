@@ -1,49 +1,71 @@
 # DE RERUM COMPUTABILIUM
-> An executable history of calculation.
 
-Every numerical result has a history of work behind it. Most modern software is very good at hiding that work. A logarithm table is easy to call obsolete once somebody else has already computed it, checked it, printed it, and bound it in leather. 
+> *Una historia material y ejecutable del cálculo numérico.*
 
-**DE RERUM COMPUTABILIUM** is a project dedicated to reconstructing the material, algorithmic, and human cost of historical computation. We don't just present the modern mathematical formula; we rebuild the exact procedural steps, the numerical constraints, and the immense labor required to compute things before the advent of the electronic computer.
+[![Sitio Web](https://img.shields.io/badge/Documentación-GitHub%20Pages-blue?style=flat-square)](https://lorenhey.github.io/de-rerum-computabilium/)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?style=flat-square)](https://www.python.org/)
+[![Licencia](https://img.shields.io/badge/Licencia-MIT-green?style=flat-square)](LICENSE)
 
-## What is an Executable History?
+Detrás de cada resultado numérico contemporáneo existe una densa historia de trabajo humano, restricciones físicas y soportes materiales. El software moderno se destaca por ocultar ese esfuerzo: una tabla de logaritmos parece obsoleta únicamente porque alguien ya la calculó, verificó, imprimió y encuadernó en cuero.
 
-We treat computation not as an abstract mathematical truth, but as a physical procedure.
-When you run a reconstruction in this project, you are seeing:
-1.  **The Algorithm**: The specific steps historically used (e.g. Horner's method on a counting board, or repeated subtractions for early logarithms).
-2.  **The Medium**: The constraints of the tools (base-60 clay tablets, fixed-precision printed tables, finite difference engines).
-3.  **The Labor**: Every intermediate addition, multiplication, and table lookup is recorded and counted.
+**DE RERUM COMPUTABILIUM** es un proyecto de ingeniería histórica dedicado a reconstruir el coste material, algorítmico y humano del cálculo previo a la computadora electrónica. No nos limitamos a exponer fórmulas abstractas: reconstruimos paso a paso los procedimientos operativos exactos, las limitaciones de precisión de cada soporte y el esfuerzo acumulado que demandaba resolver problemas numéricos en distintas épocas y civilizaciones.
 
-## The Corpus
-The project contains dozens of reconstructions across multiple eras, cultures, and disciplines.
+📖 **Documentación interactiva y ensayos completos**: [https://lorenhey.github.io/de-rerum-computabilium/](https://lorenhey.github.io/de-rerum-computabilium/)
 
-*   **Ancient Arithmetic**: Babylonian sexagesimal approximations, Euclidean algorithms as geometric procedures, ancient Chinese root extractions on counting boards.
-*   **Early Modern Astronomy**: The grueling construction of the first logarithm tables, prosthaphaeresis, and orbital approximations.
-*   **Engineering and Ballistics**: Historical numerical integration, early Runge-Kutta procedures, and graphical statics.
-*   **The Table Era**: Babbage difference engine simulations, actuarial tables, and the industrialization of human computing.
+---
 
-## How to Explore
+## ¿Qué es una Historia Ejecutable?
 
-Use the command line interface to explore the corpus:
+Tratamos la computación no como una verdad matemática abstracta, sino como un **procedimiento físico e histórico**.
+
+Al ejecutar una reconstrucción en este proyecto, se observa:
+
+1. **El Algoritmo**: Los pasos específicos utilizados históricamente (p. ej., el método de Ruffini-Horner sobre tablero de varillas en la China Han, o las sustracciones repetidas de John Napier).
+2. **El Soporte**: Las restricciones físicas de las herramientas (tablillas de arcilla en base 60, tablas impresas de precisión truncada, máquinas de diferencias de engranajes).
+3. **El Trabajo Humano**: Cada suma, multiplicación, división y consulta de tabla queda registrada y ponderada en un contador de operaciones.
+
+---
+
+## El Corpus
+
+El repositorio contiene 20 reconstrucciones históricas a lo largo de tres milenios:
+
+* **Aritmética Antigua**: Raíz sexagesimal babilónica (YBC 7289), multiplicación egipcia por duplicación (Papiro Rhind), algoritmo de Euclides geométrico, extracción de raíz cúbica china (*Jiuzhang Suanshu*).
+* **Astronomía y Trigonometría**: Tabla de cuerdas de Ptolomeo, completamiento del cuadrado de Al-Juarismi, serie infinita de senos de Madhava (Escuela de Kerala), prostaféresis de Wittich y Bürgi.
+* **La Revolución de los Logaritmos**: Construcción de tablas de Napier (1614), logaritmos decimales de Henry Briggs (1624), regla de cálculo analógica.
+* **La Era de las Tablas y la Mecanización**: Fábrica de cálculo humano del Catastro de Prony, Máquina de Diferencias No. 2 de Babbage, quincunx de Galton, cálculo manual de 707 dígitos de $\pi$ por Shanks (1873) y hoja de cálculo RK4 de Kutta (1901).
+
+---
+
+## Exploración con la Interfaz de Línea de Comandos (CLI)
 
 ```bash
-# List all available reconstructions
+# Instalar dependencias
+pip install -e .
+
+# Listar todas las reconstrucciones disponibles
 drc list
 
-# Show details about a specific reconstruction
+# Mostrar detalles históricos y contexto de una reconstrucción
 drc show jiuzhang-cuberoot
 
-# Run a reconstruction and trace the historical steps
+# Ejecutar el procedimiento y visualizar la traza de operaciones paso a paso
 drc run babylonian-sqrt --mode trace
 ```
 
-## Methodology
+---
 
-We reconstruct algorithms based on primary sources and verified historical studies. 
-Each reconstruction implements two "clocks":
-1.  **The Historical Clock**: A step-by-step trace respecting the historical base, precision, and tool limitations.
-2.  **The Modern Clock**: A high-precision modern equivalent to validate the historical result and measure the error.
+## Metodología y los Dos Relojes
 
-We do not project modern concepts (like $e$, limits, or floating-point arithmetic) backwards unless the historical actors used an equivalent concept.
+Reconstruimos los algoritmos a partir de fuentes primarias y estudios historiográficos verificados, contrastando dos modelos en paralelo:
 
-## Contributing
-We are always looking for new procedures, especially those from non-Western traditions or obscure engineering fields that have been overshadowed by modern computational methods. See the documentation for adding a new reconstruction.
+1. **El Reloj Histórico**: Una traza paso a paso que respeta estrictamente la base, precisión y limitaciones del soporte de la época.
+2. **El Reloj Moderno**: Un cálculo analítico equivalente en alta precisión para validar el resultado histórico y medir con exactitud el error residual.
+
+No proyectamos conceptos modernos (como $e$, límites formales o aritmética de coma flotante) hacia el pasado salvo que los actores históricos contasen con una noción matemáticamente equivalente.
+
+---
+
+## Licencia
+
+Distribuido bajo la Licencia MIT. Consulte el archivo `LICENSE` para más información.
