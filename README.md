@@ -2,70 +2,90 @@
 
 > *Una historia material y ejecutable del cálculo numérico.*
 
-[![Sitio Web](https://img.shields.io/badge/Documentación-GitHub%20Pages-blue?style=flat-square)](https://lorenhey.github.io/de-rerum-computabilium/)
-[![Python](https://img.shields.io/badge/Python-3.12%2B-blue?style=flat-square)](https://www.python.org/)
-[![Licencia](https://img.shields.io/badge/Licencia-MIT-green?style=flat-square)](LICENSE)
+[![Sitio web](https://img.shields.io/badge/Sitio%20web-GitHub%20Pages-003399?style=flat-square)](https://lorenhey.github.io/de-rerum-computabilium/)
+[![Python](https://img.shields.io/badge/Python-3.12%2B-111111?style=flat-square)](https://www.python.org/)
+[![Dominio público](https://img.shields.io/badge/Dominio%20p%C3%BAblico-CC0%201.0-111111?style=flat-square)](LICENSE)
 
-Detrás de cada resultado numérico contemporáneo existe una densa historia de trabajo humano, restricciones físicas y soportes materiales. El software moderno se destaca por ocultar ese esfuerzo: una tabla de logaritmos parece obsoleta únicamente porque alguien ya la calculó, verificó, imprimió y encuadernó en cuero.
+Detrás de cada resultado numérico contemporáneo existe una historia de trabajo humano, restricciones físicas y soportes materiales. El software moderno oculta ese esfuerzo: una función de biblioteca devuelve un valor en nanosegundos, borrando las décadas de cómputo manual, comprobación cruzada e impresión que sostuvieron las tablas históricas.
 
-**DE RERUM COMPUTABILIUM** es un proyecto de ingeniería histórica dedicado a reconstruir el coste material, algorítmico y humano del cálculo previo a la computadora electrónica. No nos limitamos a exponer fórmulas abstractas: reconstruimos paso a paso los procedimientos operativos exactos, las limitaciones de precisión de cada soporte y el esfuerzo acumulado que demandaba resolver problemas numéricos en distintas épocas y civilizaciones.
+**DE RERUM COMPUTABILIUM** reconstruye en Python veinte procedimientos históricos de cálculo previos a la computadora electrónica, registrando cada operación elemental y contrastando la salida histórica frente a una referencia numérica moderna.
 
-📖 **Documentación interactiva y ensayos completos**: [https://lorenhey.github.io/de-rerum-computabilium/](https://lorenhey.github.io/de-rerum-computabilium/)
+Sitio web publicado (HTML, CSS y JS puros sin dependencias CDN): [https://lorenhey.github.io/de-rerum-computabilium/](https://lorenhey.github.io/de-rerum-computabilium/)
 
 ---
 
 ## ¿Qué es una Historia Ejecutable?
 
-Tratamos la computación no como una verdad matemática abstracta, sino como un **procedimiento físico e histórico**.
+Cada reconstrucción trata el cálculo como un **procedimiento físico e histórico** articulado en tres ejes:
 
-Al ejecutar una reconstrucción en este proyecto, se observa:
-
-1. **El Algoritmo**: Los pasos específicos utilizados históricamente (p. ej., el método de Ruffini-Horner sobre tablero de varillas en la China Han, o las sustracciones repetidas de John Napier).
-2. **El Soporte**: Las restricciones físicas de las herramientas (tablillas de arcilla en base 60, tablas impresas de precisión truncada, máquinas de diferencias de engranajes).
-3. **El Trabajo Humano**: Cada suma, multiplicación, división y consulta de tabla queda registrada y ponderada en un contador de operaciones.
+1. **El procedimiento**: la secuencia operativa documentada en la fuente (por ejemplo, el método *Kai Lifang Shu* sobre tablero de varillas en la China Han o las sustracciones sucesivas de John Napier).
+2. **El soporte**: las restricciones del medio material (arcilla sexagesimal, papiro, cuentas de ábaco, tablas impresas con granularidad finita, registros mecánicos o formularios de punto fijo).
+3. **El trabajo computacional**: cada paso, sus operandos, su resultado intermedio y una ponderación entera de esfuerzo quedan registrados mediante `Trace` y `TraceStep` (`src/de_rerum_computabilium/core/trace.py`).
 
 ---
 
-## El Corpus
+## El Corpus (20 reconstrucciones)
 
-El repositorio contiene 20 reconstrucciones históricas a lo largo de tres milenios:
-
-* **Aritmética Antigua**: Raíz sexagesimal babilónica (YBC 7289), multiplicación egipcia por duplicación (Papiro Rhind), algoritmo de Euclides geométrico, extracción de raíz cúbica china (*Jiuzhang Suanshu*).
-* **Astronomía y Trigonometría**: Tabla de cuerdas de Ptolomeo, completamiento del cuadrado de Al-Juarismi, serie infinita de senos de Madhava (Escuela de Kerala), prostaféresis de Wittich y Bürgi.
-* **La Revolución de los Logaritmos**: Construcción de tablas de Napier (1614), logaritmos decimales de Henry Briggs (1624), regla de cálculo analógica.
-* **La Era de las Tablas y la Mecanización**: Fábrica de cálculo humano del Catastro de Prony, Máquina de Diferencias No. 2 de Babbage, quincunx de Galton, cálculo manual de 707 dígitos de $\pi$ por Shanks (1873) y hoja de cálculo RK4 de Kutta (1901).
+* **Antigüedad**: raíz cuadrada babilónica (YBC 7289), multiplicación egipcia (Papiro Rhind), antifairesis de Euclides, exhaución de Arquímedes para $\pi$, raíz cúbica *Kai Lifang Shu* (*Jiuzhang Suanshu*) y tabla de cuerdas de Ptolomeo (*Almagesto*).
+* **Edad Media y Escuela de Kerala**: completamiento del cuadrado de Al-Juarismi, teorema de la velocidad media de Merton, serie infinita de senos de Madhava y suma mecánica en ábaco *Suanpan*.
+* **Temprana Edad Moderna**: prostaféresis trigonométrica, tablas de logaritmos de John Napier (1614/1619), logaritmos decimales de Henry Briggs (1624), sustitución algebraica iterativa de Newton (1669) y multiplicación analógica con regla de cálculo.
+* **Era industrial y siglo XX temprano**: Catastro de Prony (Nivel 3), Máquina de Diferencias N.º 2 de Babbage, quincunx de Galton, cálculo entero de $\pi$ según Machin/Shanks (1873) y hoja de integración numérica RK4 de Martin Kutta (1901).
 
 ---
 
-## Exploración con la Interfaz de Línea de Comandos (CLI)
+## Uso por línea de comandos (CLI)
 
 ```bash
-# Instalar dependencias
+# Instalar el paquete en modo editable
 pip install -e .
 
-# Listar todas las reconstrucciones disponibles
+# Listar las 20 reconstrucciones disponibles
 drc list
 
-# Mostrar detalles históricos y contexto de una reconstrucción
+# Mostrar metadatos de una reconstrucción
 drc show jiuzhang-cuberoot
 
-# Ejecutar el procedimiento y visualizar la traza de operaciones paso a paso
+# Ejecutar un procedimiento y visualizar la traza paso a paso
 drc run babylonian-sqrt --mode trace
+
+# Exportar una hoja de trabajo imprimible en Markdown
+drc run babbage-engine --worksheet
 ```
 
 ---
 
-## Metodología y los Dos Relojes
+## Sitio web estático y exportación de trazas
 
-Reconstruimos los algoritmos a partir de fuentes primarias y estudios historiográficos verificados, contrastando dos modelos en paralelo:
+La documentación publicada en `docs/` está escrita en HTML, CSS y JavaScript puros, sin frameworks ni recursos CDN externos, con soporte para apariencia **Sistema / Oscuro / Claro** en blanco y negro clásicos.
 
-1. **El Reloj Histórico**: Una traza paso a paso que respeta estrictamente la base, precisión y limitaciones del soporte de la época.
-2. **El Reloj Moderno**: Un cálculo analítico equivalente en alta precisión para validar el resultado histórico y medir con exactitud el error residual.
+Las trazas verificadas que muestra la sección del Corpus se generan directamente desde el motor Python:
 
-No proyectamos conceptos modernos (como $e$, límites formales o aritmética de coma flotante) hacia el pasado salvo que los actores históricos contasen con una noción matemáticamente equivalente.
+```bash
+# Regenerar docs/assets/traces.json ejecutando las 20 reconstrucciones
+python scripts/export_traces.py
+
+# Previsualizar el sitio localmente
+python -m http.server 8000 --directory docs
+
+# Ejecutar la suite de pruebas
+pytest
+```
 
 ---
 
-## Licencia
+## Metodología de los Dos Relojes
 
-Distribuido bajo la Licencia MIT. Consulte el archivo `LICENSE` para más información.
+Cada reconstrucción contrasta dos referencias en paralelo:
+
+1. **Reloj histórico**: ejecuta la secuencia procedural respetando la representación y limitaciones del soporte original, contabilizando pasos y operaciones.
+2. **Reloj moderno**: evalúa el mismo problema en Python estándar (`math`, `fractions`) para cuantificar el error residual y documentar abiertamente discrepancias de redondeo, granularidad tabular o límites de `float64`.
+
+---
+
+## Licencia y dominio público
+
+**Dominio público — CC0 1.0 Universal.**
+
+Toda la obra original de este repositorio (código fuente en `src/`, scripts en `scripts/`, pruebas en `tests/`, documentación y sitio web estático en `docs/`, y este `README.md`) se dedica al dominio público mediante la declaración [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). Consultá el texto legal íntegro en [`LICENSE`](LICENSE).
+
+Las dependencias externas de Python declaradas en `pyproject.toml` e instaladas mediante gestores de paquetes (`pip` / `uv`, como `click`, `numpy`, `pydantic`, `pytest`, `pyyaml`, `rich`, `scipy`, `mypy` y `ruff`) no forman parte de la obra dedicada a CC0 y conservan sus licencias originales.

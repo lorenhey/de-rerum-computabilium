@@ -1,9 +1,16 @@
 [project]
 name = "de-rerum-computabilium"
 version = "0.1.0"
-description = "Add your description here"
+description = "Historia material y ejecutable del cálculo numérico: veinte procedimientos históricos reconstruidos en Python."
 readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.12"
+classifiers = [
+    "License :: CC0 1.0 Universal (CC0 1.0) Public Domain Dedication",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
 dependencies = [
     "click>=8.5.0",
     "numpy>=2.5.3",
@@ -23,7 +30,6 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
-    "mkdocs-material>=9.7.7",
     "mypy>=2.3.1",
     "ruff>=0.16.6",
 ]
