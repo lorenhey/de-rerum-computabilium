@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Filosofía — DE RERUM COMPUTABILIUM</title>
+  <meta name="description" content="Epistemología material del cálculo, dialéctica de los Dos Relojes, calculadores humanos y manufactura de tablas matemáticas.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3E%CE%94%3C/text%3E%3C/svg%3E">
+  <script>
+  (function(){try{var s=localStorage.getItem("drc-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-inner">
+        <div>
+          <p class="site-title"><a href="../">DE RERUM COMPUTABILIUM</a></p>
+          <p class="site-subtitle">Historia material y ejecutable del cálculo numérico</p>
+        </div>
+
+        <nav aria-label="Secciones de la obra">
+          <p class="nav-section-title">Índice</p>
+          <ul class="nav-list">
+            <li><a href="../"><span class="nav-num">I.</span> Inicio</a></li>
+            <li><a href="./" aria-current="page"><span class="nav-num">II.</span> Filosofía</a></li>
+            <li><a href="../methodology/"><span class="nav-num">III.</span> Metodología</a></li>
+            <li><a href="../corpus/"><span class="nav-num">IV.</span> Corpus (20)</a></li>
+            <li><a href="../historical-arithmetic/"><span class="nav-num">V.</span> Aritmética histórica</a></li>
+            <li><a href="../computational-media/"><span class="nav-num">VI.</span> Soportes físicos</a></li>
+            <li><a href="../bibliography/"><span class="nav-num">VII.</span> Bibliografía</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-control">
+          <span class="theme-control-label" id="theme-label">Apariencia</span>
+          <div class="theme-group" role="group" aria-labelledby="theme-label">
+            <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+            <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/lorenhey/de-rerum-computabilium">Repositorio en GitHub</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0 1.0)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="contenido" class="content">
+      <header class="page-header">
+        <p class="page-kicker">Sección II · Epistemología</p>
+        <h1>Filosofía y epistemología del cálculo</h1>
+        <blockquote>
+          «Desearía ante Dios que estos cálculos hubiesen sido ejecutados mediante la fuerza del vapor.»
+          <cite>— Charles Babbage a John Herschel, 1821</cite>
+        </blockquote>
+      </header>
+
+      <section aria-labelledby="materialidad">
+        <h2 id="materialidad">1. La computación es material</h2>
+        <p>En la cultura técnica contemporánea se tiende a concebir el cálculo como un proceso puramente formal y desincorporado. Al invocar <code>math.sin(x)</code> en un intérprete moderno, la respuesta llega de inmediato y suele tratarse como una verdad matemática sin historia.</p>
+        <p>Sin embargo, durante casi toda la historia de la civilización, obtener <span class="math">sin(<var>x</var>)</span> con siete u ocho cifras decimales exigió un proceso físico extenuante: manipular varillas de bambú sobre una cuadrícula, deslizar cuentas sobre alambres, tallar engranajes de bronce a lima o llenar pliegos de papel pautado con pluma y tinta bajo iluminación precaria.</p>
+        <p>Todo resultado numérico tiene un coste físico y un precio en trabajo humano. <strong>DE RERUM COMPUTABILIUM</strong> busca exponer ese coste soterrado para comprender cómo la resistencia de la materia condicionó la forma misma de los algoritmos.</p>
+      </section>
+
+      <section aria-labelledby="dos-relojes">
+        <h2 id="dos-relojes">2. La dialéctica de los Dos Relojes</h2>
+        <p>Al examinar procedimientos históricos de cálculo suelen aparecer dos sesgos simétricos:</p>
+        <ol>
+          <li><strong>Presentismo anacrónico</strong>: juzgar un método antiguo como torpe o ineficiente desde una arquitectura moderna de varios gigahercios, ignorando las restricciones operativas bajo las cuales resultó óptimo.</li>
+          <li><strong>Romanticismo tecnológico</strong>: tratar técnicas pasadas como curiosidades casi místicas, borrando la fatiga mental, el tiempo invertido y la vulnerabilidad frente al error de acarreo o de imprenta.</li>
+        </ol>
+        <p>Para eludir ambos extremos, el proyecto contrasta cada problema histórico mediante dos relojes independientes:</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Contraste metodológico entre el Reloj histórico y el Reloj moderno.</caption>
+            <thead>
+              <tr>
+                <th>Dimensión</th>
+                <th>Reloj histórico</th>
+                <th>Reloj moderno</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Representación numérica</strong></td>
+                <td>Base y formato de la fuente (sexagesimal, fracciones unitarias, punto fijo, enteros escalados).</td>
+                <td>Coma flotante IEEE-754 de 64 bits o aritmética exacta / multiprecisión de referencia.</td>
+              </tr>
+              <tr>
+                <td><strong>Procedimiento</strong></td>
+                <td>Secuencia manual o mecánica documentada, con sus tablas e interpolaciones de época.</td>
+                <td>Función estándar analítica (<code>math</code>, <code>fractions</code>, evaluación polinómica directa).</td>
+              </tr>
+              <tr>
+                <td><strong>Métrica principal</strong></td>
+                <td>Conteo explícito de pasos y unidades de trabajo registradas en <code>Trace</code>.</td>
+                <td>Error residual absoluto y relativo respecto de la aproximación histórica.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>La síntesis de ambos relojes no busca calificar al pasado, sino cuantificar con precisión cuánto trabajo humano y qué margen de incertidumbre quedaron encapsulados dentro de las bibliotecas numéricas actuales.</p>
+      </section>
+
+      <section aria-labelledby="empleo-humano">
+        <h2 id="empleo-humano">3. El computador como oficio humano</h2>
+        <p>Antes de designar una máquina electrónica, la palabra <em>computer</em> designaba un puesto de trabajo asalariado. Observatorios astronómicos como Greenwich y París, oficinas hidrográficas, cuerpos de artillería, compañías actuariales y proyectos catastrales emplearon equipos numerosos de calculadores humanos.</p>
+        <p>Los algoritmos históricos se diseñaron para adaptarse a las capacidades y límites de la mente humana, no a los registros de un procesador:</p>
+        <ul>
+          <li><strong>La multiplicación es costosa; la suma es manejable</strong>: el valor práctico de la prostaféresis (siglo XVI) y de los logaritmos de Napier (1614) residió en sustituir productos largos de 7 u 8 cifras por búsquedas en tabla, sumas y restas.</li>
+          <li><strong>La memoria de trabajo es reducida; el papel persiste pero se indexa despacio</strong>: la disposición de columnas, diferencias primeras (<span class="math">Δ</span>) y márgenes de partes proporcionales en las tablas impresas constituía una ergonomía de lectura diseñada para disminuir errores visuales.</li>
+          <li><strong>El calculador se fatiga y comete errores</strong>: las oficinas de cálculo implementaron verificaciones por cálculo cruzado independiente, control mediante diferencias finitas y división jerárquica del trabajo.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="prony">
+        <h2 id="prony">4. Gaspard de Prony y la manufactura de números</h2>
+        <p>Un hito de la computación humana organizada tuvo lugar durante la Revolución Francesa con las tablas del <em>Cadastre</em> (1790–1801), dirigidas por Gaspard de Prony. La adopción del sistema métrico decimal obligó a recalcular desde cero las tablas trigonométricas dividiendo el cuadrante en 100 grados centesimales en lugar de 90.</p>
+        <p>Inspirado explícitamente en el análisis de la división del trabajo de Adam Smith, Prony estructuró la oficina en tres niveles:</p>
+        <ol>
+          <li><strong>Nivel 1 (Analistas)</strong>: cinco o seis matemáticos (entre ellos Legendre y Carnot) encargados de elegir las expresiones analíticas más aptas para su cálculo por diferencias finitas.</li>
+          <li><strong>Nivel 2 (Instructores)</strong>: siete u ocho calculadores experimentados que computaban valores de control periódicos y preparaban formularios con instrucciones elementales.</li>
+          <li><strong>Nivel 3 (Calculadores de base)</strong>: entre sesenta y ochenta operadores cuya única competencia requerida consistía en sumar y restar enteros con regularidad y limpieza.</li>
+        </ol>
+        <p>Esta organización demostró que un cálculo analítico complejo puede descomponerse en una cadena de adiciones elementales ejecutadas sin visión global del problema. Ese mismo esquema inspiró a Charles Babbage a proyectar la Máquina de Diferencias: reemplazar al operador de Nivel 3 por columnas acopladas de ruedas dentadas.</p>
+      </section>
+
+      <section aria-labelledby="error-historico">
+        <h2 id="error-historico">5. La ergonomía del error histórico</h2>
+        <p>En este proyecto no se corrigen en silencio las erratas históricas ni las desviaciones debidas a redondeo o granularidad tabular. Cuando William Shanks cometió un error de acarreo en el decimal 528 de <span class="math">π</span> en 1873 —error descubierto recién en 1944 por D. F. Ferguson con calculadora de escritorio—, esa falla formó parte inseparable de la historia material del cálculo de series largas.</p>
+        <p>Del mismo modo, cuando nuestra propia implementación de los 54 radicales de Henry Briggs colapsa a cero en coma flotante de 64 bits porque <span class="math">2<sup>1/2<sup>54</sup></sup> − 1</span> cae por debajo del épsilon de máquina, el resultado se documenta abiertamente en lugar de disimularse: demuestra de forma directa por qué Briggs trabajó a mano con 32 cifras decimales.</p>
+      </section>
+
+      <nav class="page-nav" aria-label="Navegación entre secciones">
+        <a href="../">← Anterior: I. Inicio</a>
+        <a href="../methodology/">Siguiente: III. Metodología →</a>
+      </nav>
+
+      <footer class="site-footer">
+        <p><strong>Dominio público — CC0 1.0 Universal.</strong> El código propio, los ensayos, las reconstrucciones y este sitio estático se dedican al dominio público bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> (texto legal completo en <a href="https://github.com/lorenhey/de-rerum-computabilium/blob/main/LICENSE"><code>LICENSE</code></a>).</p>
+        <p>Las dependencias externas de Python declaradas en <code>pyproject.toml</code> conservan sus licencias originales.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

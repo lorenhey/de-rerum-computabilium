@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Corpus de reconstrucciones — DE RERUM COMPUTABILIUM</title>
+  <meta name="description" content="Veinte procedimientos históricos de cálculo reconstruidos en Python con contraste de los Dos Relojes y trazas ejecutadas paso a paso.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3E%CE%94%3C/text%3E%3C/svg%3E">
+  <script>
+  (function(){try{var s=localStorage.getItem("drc-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-inner">
+        <div>
+          <p class="site-title"><a href="../">DE RERUM COMPUTABILIUM</a></p>
+          <p class="site-subtitle">Historia material y ejecutable del cálculo numérico</p>
+        </div>
+
+        <nav aria-label="Secciones de la obra">
+          <p class="nav-section-title">Índice</p>
+          <ul class="nav-list">
+            <li><a href="../"><span class="nav-num">I.</span> Inicio</a></li>
+            <li><a href="../philosophy/"><span class="nav-num">II.</span> Filosofía</a></li>
+            <li><a href="../methodology/"><span class="nav-num">III.</span> Metodología</a></li>
+            <li><a href="./" aria-current="page"><span class="nav-num">IV.</span> Corpus (20)</a></li>
+            <li><a href="../historical-arithmetic/"><span class="nav-num">V.</span> Aritmética histórica</a></li>
+            <li><a href="../computational-media/"><span class="nav-num">VI.</span> Soportes físicos</a></li>
+            <li><a href="../bibliography/"><span class="nav-num">VII.</span> Bibliografía</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-control">
+          <span class="theme-control-label" id="theme-label">Apariencia</span>
+          <div class="theme-group" role="group" aria-labelledby="theme-label">
+            <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+            <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/lorenhey/de-rerum-computabilium">Repositorio en GitHub</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0 1.0)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="contenido" class="content" data-corpus-page="1" data-traces-url="../assets/traces.json">
+      <header class="page-header">
+        <p class="page-kicker">Sección IV · Catálogo ejecutable</p>
+        <h1>Corpus de reconstrucciones históricas</h1>
+        <p class="lead">Veinte procedimientos computacionales reconstruidos en Python, con contraste de los Dos Relojes y trazas ejecutadas verificables.</p>
+      </header>
+
+      <fieldset class="filter-bar">
+        <legend>Filtrar el corpus</legend>
+        <div class="filter-grid">
+          <div class="field">
+            <label for="corpus-search">Buscar por nombre, autor, fuente o identificador CLI</label>
+            <input type="search" id="corpus-search" placeholder="Ej.: YBC 7289, Napier, sexagesimal, rk4">
+          </div>
+          <div class="field">
+            <label for="corpus-period">Período histórico</label>
+            <select id="corpus-period">
+              <option value="all">Todos los períodos (20)</option>
+              <option value="antiguedad">Antigüedad (6)</option>
+              <option value="medieval">Edad Media y Escuela de Kerala (4)</option>
+              <option value="moderna">Temprana Edad Moderna (5)</option>
+              <option value="industrial">Era industrial y siglo XX temprano (5)</option>
+            </select>
+          </div>
+          <div>
+            <button type="button" id="corpus-reset" class="btn-plain">Restablecer</button>
+          </div>
+        </div>
+        <p id="corpus-status" class="filter-status" aria-live="polite">Mostrando 20 de 20 reconstrucciones.</p>
+      </fieldset>
+
+      <section aria-labelledby="indice-cronologico">
+        <h2 id="indice-cronologico">Índice cronológico y tabla comparativa</h2>
+        <div class="table-wrap">
+          <table id="corpus-index-table">
+            <caption>Coste y número de pasos obtenidos directamente de <code>scripts/export_traces.py</code> sobre las entradas canónicas del CLI.</caption>
+            <thead>
+              <tr>
+                <th class="num-col">#</th>
+                <th>Procedimiento</th>
+                <th>Época</th>
+                <th>Identificador CLI</th>
+                <th class="num-col">Pasos</th>
+                <th class="num-col">Coste</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-row-id="babylonian-sqrt"><td class="num-col">1</td><td><a href="#babylonian-sqrt">Raíz cuadrada babilónica (YBC 7289)</a></td><td class="nowrap">c. 1750 a.C.</td><td class="mono nowrap">babylonian-sqrt</td><td class="num-col">7</td><td class="num-col">8</td></tr>
+              <tr data-row-id="egyptian-multiplication"><td class="num-col">2</td><td><a href="#egyptian-multiplication">Multiplicación egipcia (Papiro Rhind)</a></td><td class="nowrap">c. 1550 a.C.</td><td class="mono nowrap">egyptian-multiplication</td><td class="num-col">11</td><td class="num-col">9</td></tr>
+              <tr data-row-id="euclid-gcd"><td class="num-col">3</td><td><a href="#euclid-gcd">Algoritmo de Euclides (Antifairesis)</a></td><td class="nowrap">c. 300 a.C.</td><td class="mono nowrap">euclid-gcd</td><td class="num-col">13</td><td class="num-col">11</td></tr>
+              <tr data-row-id="archimedes-pi"><td class="num-col">4</td><td><a href="#archimedes-pi">Exhaución de Arquímedes para π</a></td><td class="nowrap">c. 250 a.C.</td><td class="mono nowrap">archimedes-pi</td><td class="num-col">6</td><td class="num-col">16</td></tr>
+              <tr data-row-id="jiuzhang-cuberoot"><td class="num-col">5</td><td><a href="#jiuzhang-cuberoot">Raíz cúbica de Jiuzhang Suanshu</a></td><td class="nowrap">s. I d.C.</td><td class="mono nowrap">jiuzhang-cuberoot</td><td class="num-col">16</td><td class="num-col">15</td></tr>
+              <tr data-row-id="ptolemy-chords"><td class="num-col">6</td><td><a href="#ptolemy-chords">Tabla de cuerdas de Ptolomeo</a></td><td class="nowrap">c. 150 d.C.</td><td class="mono nowrap">ptolemy-chords</td><td class="num-col">9</td><td class="num-col">37</td></tr>
+              <tr data-row-id="alkhwarizmi-quadratic"><td class="num-col">7</td><td><a href="#alkhwarizmi-quadratic">Completamiento del cuadrado de Al-Juarismi</a></td><td class="nowrap">c. 820 d.C.</td><td class="mono nowrap">alkhwarizmi-quadratic</td><td class="num-col">6</td><td class="num-col">9</td></tr>
+              <tr data-row-id="merton-mean-speed"><td class="num-col">8</td><td><a href="#merton-mean-speed">Teorema de la velocidad media de Merton</a></td><td class="nowrap">c. 1330</td><td class="mono nowrap">merton-mean-speed</td><td class="num-col">3</td><td class="num-col">3</td></tr>
+              <tr data-row-id="madhava-sine"><td class="num-col">9</td><td><a href="#madhava-sine">Serie infinita de senos de Madhava</a></td><td class="nowrap">s. XIV</td><td class="mono nowrap">madhava-sine</td><td class="num-col">7</td><td class="num-col">17</td></tr>
+              <tr data-row-id="suanpan-addition"><td class="num-col">10</td><td><a href="#suanpan-addition">Suma mecánica en ábaco Suanpan</a></td><td class="nowrap">s. XIV–XVI</td><td class="mono nowrap">suanpan-addition</td><td class="num-col">15</td><td class="num-col">9</td></tr>
+              <tr data-row-id="prosthaphaeresis"><td class="num-col">11</td><td><a href="#prosthaphaeresis">Prostaféresis trigonométrica</a></td><td class="nowrap">c. 1580s</td><td class="mono nowrap">prosthaphaeresis</td><td class="num-col">7</td><td class="num-col">8</td></tr>
+              <tr data-row-id="napier-logarithm"><td class="num-col">12</td><td><a href="#napier-logarithm">Tablas de logaritmos de John Napier</a></td><td class="nowrap">1614 / 1619</td><td class="mono nowrap">napier-logarithm</td><td class="num-col">101</td><td class="num-col">100</td></tr>
+              <tr data-row-id="briggs-logarithm"><td class="num-col">13</td><td><a href="#briggs-logarithm">Logaritmos decimales de Henry Briggs</a></td><td class="nowrap">1624</td><td class="mono nowrap">briggs-logarithm</td><td class="num-col">58</td><td class="num-col">542</td></tr>
+              <tr data-row-id="newton-algebraic"><td class="num-col">14</td><td><a href="#newton-algebraic">Sustitución algebraica de Newton</a></td><td class="nowrap">1669</td><td class="mono nowrap">newton-algebraic</td><td class="num-col">11</td><td class="num-col">97</td></tr>
+              <tr data-row-id="slide-rule"><td class="num-col">15</td><td><a href="#slide-rule">Cálculo analógico con regla de cálculo</a></td><td class="nowrap">s. XVII–XX</td><td class="mono nowrap">slide-rule</td><td class="num-col">5</td><td class="num-col">4</td></tr>
+              <tr data-row-id="prony-cadastre"><td class="num-col">16</td><td><a href="#prony-cadastre">Catastro de Prony (Nivel 3)</a></td><td class="nowrap">1790s</td><td class="mono nowrap">prony-cadastre</td><td class="num-col">17</td><td class="num-col">15</td></tr>
+              <tr data-row-id="babbage-engine"><td class="num-col">17</td><td><a href="#babbage-engine">Máquina de Diferencias N.º 2 de Babbage</a></td><td class="nowrap">1847–1849</td><td class="mono nowrap">babbage-engine</td><td class="num-col">16</td><td class="num-col">10</td></tr>
+              <tr data-row-id="galton-quincunx"><td class="num-col">18</td><td><a href="#galton-quincunx">Quincunx de Francis Galton</a></td><td class="nowrap">1873</td><td class="mono nowrap">galton-quincunx</td><td class="num-col">102</td><td class="num-col">1000</td></tr>
+              <tr data-row-id="shanks-pi"><td class="num-col">19</td><td><a href="#shanks-pi">Cálculo manual de π de William Shanks</a></td><td class="nowrap">1873</td><td class="mono nowrap">shanks-pi</td><td class="num-col">55</td><td class="num-col">78</td></tr>
+              <tr data-row-id="runge-kutta"><td class="num-col">20</td><td><a href="#runge-kutta">Hoja de integración RK4 de Martin Kutta</a></td><td class="nowrap">1901</td><td class="mono nowrap">runge-kutta</td><td class="num-col">7</td><td class="num-col">16</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 1 -->
+      <article class="corpus-entry" id="babylonian-sqrt" data-period="antiguedad" data-search="babylonian-sqrt raiz cuadrada babilonica ybc 7289 sexagesimal arcilla heron">
+        <h2>1. Raíz cuadrada babilónica (Tablilla YBC 7289)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>babylonian-sqrt</code></dd>
+          <dt>Época y tradición</dt><dd>Periodo paleobabilónico (c. 1800–1600 a.C.)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Inscripción directa sobre la tablilla YBC 7289 (Yale Babylonian Collection)</dd>
+          <dt>Soporte original</dt><dd>Arcilla fresca grabada con estilete de caña en notación sexagesimal posicional</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/babylonian_sqrt_ybc7289/algorithm.py</code></dd>
+        </dl>
+        <p>La tablilla muestra un cuadrado de lado <code>30</code> con dos números sexagesimales en la diagonal: <code>1;24,51,10</code> (<span class="math">≈ 1,41421296</span>) y <code>42;25,35</code> (<span class="math">≈ 30 × √2</span>). El procedimiento iterativo promedia la aproximación vigente <span class="math"><var>x</var><sub><var>n</var></sub></span> con el cociente <span class="math"><var>S</var>/<var>x</var><sub><var>n</var></sub></span> (obtenido históricamente mediante tablas de recíprocos):</p>
+        <div class="equation">
+          <var>x</var><sub><var>n</var>+1</sub> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> (<var>x</var><sub><var>n</var></sub> + <span class="frac"><span class="num"><var>S</var></span><span class="den"><var>x</var><sub><var>n</var></sub></span></span>)
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">S = 2, x₀ = 3/2 (1;30), 2 iteraciones</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">577/408 ≈ 1.4142156863 (sexagesimal: 1;24,51,10,35)</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">√2 ≈ 1.4142135624</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">2.12e-06 (abs.)</span> · La tablilla YBC 7289 registra <span class="mono">1;24,51,10</span> (error <span class="mono">6.00e-07</span>).</td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run babylonian-sqrt --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="babylonian-sqrt">
+          <summary>Ver traza ejecutada del motor Python (7 pasos · coste histórico: 8)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run babylonian-sqrt --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 2 -->
+      <article class="corpus-entry" id="egyptian-multiplication" data-period="antiguedad" data-search="egyptian-multiplication multiplicacion egipcia papiro rhind ahmose duplicacion">
+        <h2>2. Multiplicación egipcia por duplicación (Papiro Rhind)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>egyptian-multiplication</code></dd>
+          <dt>Época y tradición</dt><dd>Egipto, Dinastía XV (c. 1550 a.C., escriba Ahmose)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Papiro Matemático Rhind (British Museum EA 10057/10058, Problemas 69–78)</dd>
+          <dt>Soporte original</dt><dd>Papiro enrollado, escritura hierática trazada con cálamo y tintas negra y roja</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/egyptian_multiplication/algorithm.py</code></dd>
+        </dl>
+        <p>En lugar de memorizar tablas de multiplicar del 1 al 9, el escriba operaba mediante duplicaciones sucesivas y sumas selectivas. En la reconstrucción se divide por dos la columna izquierda y se duplica la derecha, acumulando las filas donde el factor izquierdo es impar (equivalente estructural a la descomposición binaria del multiplicador).</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">a = 23, b = 15</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">345</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">345</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run egyptian-multiplication --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="egyptian-multiplication">
+          <summary>Ver traza ejecutada del motor Python (11 pasos · coste histórico: 9)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run egyptian-multiplication --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 3 -->
+      <article class="corpus-entry" id="euclid-gcd" data-period="antiguedad" data-search="euclid-gcd euclides antifairesis maximo comun divisor elementos segmentos">
+        <h2>3. Algoritmo de Euclides (Antifairesis)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>euclid-gcd</code></dd>
+          <dt>Época y tradición</dt><dd>Grecia helenística (c. 300 a.C.)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Elementos</em>, Libro VII, Proposiciones 1–2; Libro X, Proposiciones 2–3</dd>
+          <dt>Soporte original</dt><dd>Rollo de papiro y diagramas de segmentos sobre arena o tablillas enceradas</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/euclid_gcd/algorithm.py</code></dd>
+        </dl>
+        <p>Euclides formuló la búsqueda de la mayor medida común como <em>antifairesis</em>: sustracción recíproca repetida de la magnitud menor respecto de la mayor hasta igualarlas. La operación módulo (<code>a % b</code>) constituye una abreviación posterior que oculta las restas individuales.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">A = 1071, B = 462</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">21</span> (11 sustracciones sucesivas)</td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">21</span> (3 divisiones con resto)</td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run euclid-gcd --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="euclid-gcd">
+          <summary>Ver traza ejecutada del motor Python (13 pasos · coste histórico: 11)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run euclid-gcd --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 4 -->
+      <article class="corpus-entry" id="archimedes-pi" data-period="antiguedad" data-search="archimedes-pi arquimedes pi exhaucion poligonos 96 lados medida del circulo">
+        <h2>4. Método de exhaución de Arquímedes para π</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>archimedes-pi</code></dd>
+          <dt>Época y tradición</dt><dd>Siracusa, Grecia helenística (c. 250 a.C.)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Sobre la medida del círculo</em> (<em>Kyklou metresis</em>), Proposición 3</dd>
+          <dt>Soporte original</dt><dd>Papiro y cálculo con razones fraccionarias enteras acotadas</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/archimedes_pi/algorithm.py</code></dd>
+        </dl>
+        <p>Partiendo del hexágono (<span class="math"><var>n</var> = 6</span>) y duplicando cuatro veces el número de lados (<span class="math">12 → 24 → 48 → 96</span>), Arquímedes acotó rigurosamente <span class="math">π</span> mediante fracciones racionales que preservan el sentido de la desigualdad al aproximar cada raíz cuadrada:</p>
+        <div class="equation">
+          3 + <span class="frac"><span class="num">10</span><span class="den">71</span></span> &lt; π &lt; 3 + <span class="frac"><span class="num">1</span><span class="den">7</span></span>
+          &nbsp;&nbsp;(3,140845… &lt; π &lt; 3,142857…)
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">Polígono inscrito: n = 6 → 12 → 24 → 48 → 96 lados</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">3 + 1137/8069 ≈ 3.1409096542</span> (que supera la cota simplificada <span class="mono">3 + 10/71</span>)</td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">π ≈ 3.1415926536</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">6.83e-04 (cota inferior)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run archimedes-pi --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="archimedes-pi">
+          <summary>Ver traza ejecutada del motor Python (6 pasos · coste histórico: 16)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run archimedes-pi --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 5 -->
+      <article class="corpus-entry" id="jiuzhang-cuberoot" data-period="antiguedad" data-search="jiuzhang-cuberoot raiz cubica china han kai lifang shu varillas chousuan horner">
+        <h2>5. Raíz cúbica de <em>Jiuzhang Suanshu</em> (<em>Kai Lifang Shu</em>)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>jiuzhang-cuberoot</code></dd>
+          <dt>Época y tradición</dt><dd>Dinastía Han, China (c. siglo I d.C.)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Los Nueve Capítulos sobre el Arte Matemático</em>, Cap. 4, Problemas 23–24</dd>
+          <dt>Soporte original</dt><dd>Tablero de cómputo con varillas de bambú (<em>chousuan</em>) dispuestas en filas <em>shi</em>, <em>shang</em>, <em>fangfa</em>, <em>lianfa</em> y <em>xiafa</em></dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/jiuzhang_suanshu_cuberoot/algorithm.py</code></dd>
+        </dl>
+        <p>El procedimiento <em>Kai Lifang Shu</em> («abrir el cubo») extrae la raíz cúbica dígito a dígito actualizando los coeficientes geométricos sobre el tablero y desplazando las filas en potencias de 10, 100 y 1000, adelantando en casi dos milenios la estructura del esquema de Ruffini-Horner.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">N = 1 860 872</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">123 (resto 5; 123³ = 1 860 867)</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">∛1 860 872 ≈ 123.00011016</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 en la parte entera</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run jiuzhang-cuberoot --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="jiuzhang-cuberoot">
+          <summary>Ver traza ejecutada del motor Python (16 pasos · coste histórico: 15)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run jiuzhang-cuberoot --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 6 -->
+      <article class="corpus-entry" id="ptolemy-chords" data-period="antiguedad" data-search="ptolemy-chords ptolomeo tabla de cuerdas almagesto sexagesimal trigonometria">
+        <h2>6. Tabla de cuerdas de Ptolomeo (<em>Almagesto</em>)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>ptolemy-chords</code></dd>
+          <dt>Época y tradición</dt><dd>Alejandría romana (c. 150 d.C., Claudio Ptolomeo)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Syntaxis Mathematica</em> (<em>Almagesto</em>), Libro I, Capítulo 10</dd>
+          <dt>Soporte original</dt><dd>Manuscrito astronómico en sistema sexagesimal de partes con radio <span class="math"><var>R</var> = 60</span></dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/ptolemy_chords/algorithm.py</code></dd>
+        </dl>
+        <p>Ptolomeo dedujo la cuerda de 60° (hexágono), 36° (decágono) y 72° (pentágono), aplicó su teorema de diferencia para obtener <span class="math">Crd(12°)</span>, biseccionó reiteradamente hasta <span class="math">Crd(0,75°)</span> y acotó <span class="math">Crd(1°)</span> mediante la desigualdad de Aristarco:</p>
+        <div class="equation">
+          <span class="frac"><span class="num">2</span><span class="den">3</span></span> Crd(1,5°) &lt; Crd(1°) &lt; <span class="frac"><span class="num">4</span><span class="den">3</span></span> Crd(0,75°)
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">R = 60 partes; cadena 60°, 36°, 72°, 12° → 0,75° y acotación de Crd(1°)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">Crd(1°) ≈ 1.0471788602 (sexagesimal: 1; 02, 50)</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">120·sin(0,5°) ≈ 1.0471842598</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">5.40e-06 (abs.)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run ptolemy-chords --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="ptolemy-chords">
+          <summary>Ver traza ejecutada del motor Python (9 pasos · coste histórico: 37)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run ptolemy-chords --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 7 -->
+      <article class="corpus-entry" id="alkhwarizmi-quadratic" data-period="medieval" data-search="alkhwarizmi-quadratic al-juarismi completamiento del cuadrado algebra bagdad cuadratica">
+        <h2>7. Completamiento del cuadrado de Al-Juarismi</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>alkhwarizmi-quadratic</code></dd>
+          <dt>Época y tradición</dt><dd>Bagdad, Casa de la Sabiduría (c. 820 d.C.)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wal-muqābala</em></dd>
+          <dt>Soporte original</dt><dd>Manuscrito en árabe clásico con álgebra retórica y demostración geométrica de áreas</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/alkhwarizmi_quadratic/algorithm.py</code></dd>
+        </dl>
+        <p>Para el tipo «cuadrados y raíces iguales a números» (<span class="math"><var>x</var><sup>2</sup> + <var>px</var> = <var>q</var></span>), Al-Juarismi prescribe: tomar la mitad de las raíces, multiplicarla por sí misma, sumarla al número dado, extraer la raíz y restar la mitad de las raíces:</p>
+        <div class="equation">
+          <var>x</var> = √( (<span class="frac"><span class="num"><var>p</var></span><span class="den">2</span></span>)<sup>2</sup> + <var>q</var> ) − <span class="frac"><span class="num"><var>p</var></span><span class="den">2</span></span>
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">x² + 10x = 39 (ejemplo canónico del tratado)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">x = 3</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">x = 3</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run alkhwarizmi-quadratic --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="alkhwarizmi-quadratic">
+          <summary>Ver traza ejecutada del motor Python (6 pasos · coste histórico: 9)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run alkhwarizmi-quadratic --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 8 -->
+      <article class="corpus-entry" id="merton-mean-speed" data-period="medieval" data-search="merton-mean-speed teorema velocidad media oxford heytesbury oresme cinematica">
+        <h2>8. Teorema de la velocidad media de Merton</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>merton-mean-speed</code></dd>
+          <dt>Época y tradición</dt><dd>Merton College, Oxford (c. 1330s, William Heytesbury, Richard Swineshead)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel B</strong> — <em>Regulae solvendi sophismata</em> y formulación geométrica posterior de Oresme</dd>
+          <dt>Soporte original</dt><dd>Pergamino escolástico en latín medieval</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/merton_mean_speed/algorithm.py</code></dd>
+        </dl>
+        <p>Un móvil con movimiento uniformemente diforme (aceleración constante) recorre en un tiempo <span class="math"><var>t</var></span> el mismo espacio que un móvil con velocidad uniforme igual a la media de las velocidades inicial y final:</p>
+        <div class="equation">
+          <var>v</var><sub>media</sub> = <span class="frac"><span class="num"><var>v</var><sub>0</sub> + <var>v</var><sub><var>f</var></sub></span><span class="den">2</span></span>,
+          &nbsp;&nbsp;&nbsp;
+          <var>s</var> = <var>v</var><sub>media</sub> · <var>t</var>
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">v₀ = 0, v_f = 10, t = 5</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">s = 25</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">s = 25</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run merton-mean-speed --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="merton-mean-speed">
+          <summary>Ver traza ejecutada del motor Python (3 pasos · coste histórico: 3)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run merton-mean-speed --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 9 -->
+      <article class="corpus-entry" id="madhava-sine" data-period="medieval" data-search="madhava-sine serie infinita senos kerala india yuktibhasa trigonometria">
+        <h2>9. Serie infinita de senos de Madhava de Kerala</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>madhava-sine</code></dd>
+          <dt>Época y tradición</dt><dd>Escuela de Astronomía y Matemáticas de Kerala, India (c. siglo XIV)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel B</strong> — Atribuido a Madhava y preservado en el <em>Yuktibhāṣā</em> de Jyeṣṭhadeva (c. 1530)</dd>
+          <dt>Soporte original</dt><dd>Hojas de palma (<em>ola</em>) grabadas con estilete y versos nemotécnicos en sánscrito</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/madhava_sine/algorithm.py</code></dd>
+        </dl>
+        <p>Tres siglos antes de Newton y Gregory, la escuela de Kerala expresó el seno de un arco <span class="math"><var>s</var></span> medido en minutos sobre un círculo de radio <span class="math"><var>R</var> ≈ 3437,75'</span> mediante acumulación iterativa de potencias impares alternantes:</p>
+        <div class="equation">
+          <var>R</var> · sin(<var>s</var>/<var>R</var>) = <var>s</var> − <span class="frac"><span class="num"><var>s</var><sup>3</sup></span><span class="den">3! · <var>R</var><sup>2</sup></span></span> + <span class="frac"><span class="num"><var>s</var><sup>5</sup></span><span class="den">5! · <var>R</var><sup>4</sup></span></span> − <span class="frac"><span class="num"><var>s</var><sup>7</sup></span><span class="den">7! · <var>R</var><sup>6</sup></span></span> + …
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">arco s = 1800' (≈ 30°), R = 3437,75', 5 términos</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">R·sin(s/R) ≈ 1718.8735357825</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">3437,75·sin(1800/3437,75) ≈ 1718.8735357127</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">6.97e-08 (abs.)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run madhava-sine --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="madhava-sine">
+          <summary>Ver traza ejecutada del motor Python (7 pasos · coste histórico: 17)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run madhava-sine --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 10 -->
+      <article class="corpus-entry" id="suanpan-addition" data-period="medieval" data-search="suanpan-addition abaco chino ming cheng dawei suanfa tongzong cuentas suma">
+        <h2>10. Suma mecánica en ábaco <em>Suanpan</em></h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>suanpan-addition</code></dd>
+          <dt>Época y tradición</dt><dd>Dinastía Ming, China (siglos XIV–XVI)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Suanfa Tongzong</em> de Cheng Dawei (1592)</dd>
+          <dt>Soporte original</dt><dd>Marco de madera con varillas, barra transversal y cuentas en configuración 2:5 (2 superiores de valor 5, 5 inferiores de valor 1)</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/suanpan_addition/algorithm.py</code></dd>
+        </dl>
+        <p>El módulo modela cada columna decimal del ábaco con sus registros de cuentas de «cielo» (5) y «tierra» (1), trazando cada desplazamiento de cuentas y las transferencias de acarreo biquinario hacia la varilla superior.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">274 + 189 (configuración 2:5)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">463</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">463</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run suanpan-addition --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="suanpan-addition">
+          <summary>Ver traza ejecutada del motor Python (15 pasos · coste histórico: 9)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run suanpan-addition --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 11 -->
+      <article class="corpus-entry" id="prosthaphaeresis" data-period="moderna" data-search="prosthaphaeresis prostaferesis trigonometria wittich burgi tycho brahe uraniborg">
+        <h2>11. Prostaféresis trigonométrica</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>prosthaphaeresis</code></dd>
+          <dt>Época y tradición</dt><dd>Renacimiento tardío (c. 1580s, Paul Wittich, Jost Bürgi, Tycho Brahe)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Práctica observacional documentada en Uraniborg</dd>
+          <dt>Soporte original</dt><dd>Tablas trigonométricas de cosenos escaladas con radio <span class="math"><var>R</var> = 10<sup>7</sup></span></dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/prosthaphaeresis/algorithm.py</code></dd>
+        </dl>
+        <p>Antes de los logaritmos, los astrónomos reemplazaban multiplicaciones largas por consultas inversas y directas en tablas de cosenos, dos operaciones angulares y una bisección, aplicando la identidad producto-a-suma:</p>
+        <div class="equation">
+          cos(<var>α</var>) · cos(<var>β</var>) = <span class="frac"><span class="num">1</span><span class="den">2</span></span> [ cos(<var>α</var> − <var>β</var>) + cos(<var>α</var> + <var>β</var>) ]
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">X = 314,15, Y = 271,82 (tabla de cosenos, R = 10⁷, paso 1')</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">85393.200000</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">85392.253000</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0.9470 (1.11e-05 rel.)</span> — debido al paso de 1' sin interpolación.</td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run prosthaphaeresis --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="prosthaphaeresis">
+          <summary>Ver traza ejecutada del motor Python (7 pasos · coste histórico: 8)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run prosthaphaeresis --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 12 -->
+      <article class="corpus-entry" id="napier-logarithm" data-period="moderna" data-search="napier-logarithm john napier logaritmos descriptio constructio edimburgo 1614">
+        <h2>12. Tablas de logaritmos de John Napier</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>napier-logarithm</code></dd>
+          <dt>Época y tradición</dt><dd>Merchiston, Escocia (1614 / 1619)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Mirifici Logarithmorum Canonis Descriptio</em> (1614) y <em>Constructio</em> (1619)</dd>
+          <dt>Soporte original</dt><dd>Tablas impresas en punto fijo con seno total <span class="math"><var>R</var> = 10<sup>7</sup></span></dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/napier_logarithms/algorithm.py</code></dd>
+        </dl>
+        <p>Napier construyó su Primera Tabla sin divisiones generales ni base <span class="math"><var>e</var></span> explícita: partiendo de <span class="math">10<sup>7</sup></span>, obtuvo 101 términos restando en cada fila una diezmillonésima del valor anterior (desplazamiento decimal de siete lugares y una resta):</p>
+        <div class="equation">
+          <var>x</var><sub><var>n</var>+1</sub> = <var>x</var><sub><var>n</var></sub> − <span class="frac"><span class="num"><var>x</var><sub><var>n</var></sub></span><span class="den">10<sup>7</sup></span></span>
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">Primera Tabla de la Constructio: R = 10⁷, razón 1 − 10⁻⁷, 100 pasos</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">x₁₀₀ = 9999900.000495</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">10⁷·(1 − 10⁻⁷)¹⁰⁰ = 9999900.000495</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">5.40e-08 (abs.)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run napier-logarithm --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="napier-logarithm">
+          <summary>Ver traza ejecutada del motor Python (101 pasos · coste histórico: 100)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run napier-logarithm --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 13 -->
+      <article class="corpus-entry" id="briggs-logarithm" data-period="moderna" data-search="briggs-logarithm henry briggs logaritmos decimales arithmetica logarithmica 1624 raices">
+        <h2>13. Logaritmos decimales de Henry Briggs</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>briggs-logarithm</code></dd>
+          <dt>Época y tradición</dt><dd>Gresham College, Londres (1624)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Arithmetica Logarithmica</em> (Londres, 1624)</dd>
+          <dt>Soporte original</dt><dd>Folio impreso con tablas de 14 cifras, obtenidas con 32 decimales de trabajo manual</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/briggs_logarithm/algorithm.py</code></dd>
+        </dl>
+        <p>Para construir los logaritmos en base 10 (<span class="math">log<sub>10</sub> 1 = 0</span>, <span class="math">log<sub>10</sub> 10 = 1</span>), Briggs extrajo hasta 54 raíces cuadradas sucesivas de un número primo hasta acercarlo a <span class="math">1 + <var>t</var></span>, aprovechando luego la linealidad local <span class="math">log<sub>10</sub>(1 + <var>t</var>) ≈ <var>t</var> · <var>M</var></span>.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">x = 2,0, 54 extracciones sucesivas de raíz cuadrada (en float64)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">0.0000000000 (colapso de precisión IEEE-754)</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">log₁₀(2) ≈ 0.3010299957</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0.301030 (subdesbordamiento float64)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run briggs-logarithm --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note-block"><strong>Observación numérica:</strong> el módulo actual utiliza <code>math.sqrt</code> en <code>float64</code> (53 bits de mantisa, <span class="math">ε ≈ 2,22 × 10<sup>−16</sup></span>). Tras 54 raíces cuadradas, <span class="math">2<sup>1/2<sup>54</sup></sup> − 1 ≈ 3,85 × 10<sup>−17</sup> &lt; ε</span>, por lo que el valor se redondea a <code>1.0</code> y el incremento <code>t</code> colapsa a <code>0.0</code>. Este resultado ilustra directamente por qué Briggs ejecutó sus raíces a mano con 32 cifras decimales de guarda.</p>
+        <details class="trace-box" data-trace-id="briggs-logarithm">
+          <summary>Ver traza ejecutada del motor Python (58 pasos · coste histórico: 542)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run briggs-logarithm --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 14 -->
+      <article class="corpus-entry" id="newton-algebraic" data-period="moderna" data-search="newton-algebraic isaac newton de analysi 1669 sustitucion algebraica polinomio raiz">
+        <h2>14. Sustitución algebraica de Newton (1669)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>newton-algebraic</code></dd>
+          <dt>Época y tradición</dt><dd>Cambridge, Inglaterra (1669, publicado en 1711)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>De analysi per aequationes numero terminorum infinitas</em></dd>
+          <dt>Soporte original</dt><dd>Manuscrito algebraico sobre papel (sin notación moderna de derivadas)</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/newton_algebraic/algorithm.py</code></dd>
+        </dl>
+        <p>En 1669 Newton no utilizó la fórmula iterativa con derivadas <span class="math"><var>x</var><sub><var>n</var>+1</sub> = <var>x</var><sub><var>n</var></sub> − <var>f</var>(<var>x</var><sub><var>n</var></sub>)/<var>f</var>'(<var>x</var><sub><var>n</var></sub>)</span>. Para resolver su ecuación célebre <span class="math"><var>y</var><sup>3</sup> − 2<var>y</var> − 5 = 0</span>, sustituyó <span class="math"><var>y</var> = 2 + <var>p</var></span>, expandió el polinomio desplazado, retuvo los términos lineales para estimar <span class="math"><var>p</var></span>, redondeó la corrección y reiteró la sustitución algebraica.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">y³ − 2y − 5 = 0, estimación inicial y₀ = 2, 3 sustituciones</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">2.0945510000</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">2.0945514815</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">4.82e-07 (abs.)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run newton-algebraic --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="newton-algebraic">
+          <summary>Ver traza ejecutada del motor Python (11 pasos · coste histórico: 97)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run newton-algebraic --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 15 -->
+      <article class="corpus-entry" id="slide-rule" data-period="moderna" data-search="slide-rule regla de calculo oughtred mannheim escalas logaritmicas analogico">
+        <h2>15. Cálculo analógico con regla de cálculo</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>slide-rule</code></dd>
+          <dt>Época y tradición</dt><dd>Europa y difusión internacional (siglos XVII–XX; Oughtred, Mannheim)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Procedimiento estándar sobre escalas logarítmicas C y D</dd>
+          <dt>Soporte original</dt><dd>Cuerpo rígido con reglilla deslizante y cursor reticular (precisión visual ~3 cifras significativas)</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/slide_rule/algorithm.py</code></dd>
+        </dl>
+        <p>La regla de cálculo convierte la multiplicación en suma física de longitudes proporcionales a <span class="math">log<sub>10</sub></span>, delegando al operador el seguimiento mental del orden de magnitud y limitando la lectura final al poder resolutivo visual de la escala.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">a = 2,5, b = 3,2 (escalas C y D, lectura visual a 3 cifras)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">8</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">8</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (en el caso exacto 2,5 × 3,2; resolución general ±0,5 %)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run slide-rule --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="slide-rule">
+          <summary>Ver traza ejecutada del motor Python (5 pasos · coste histórico: 4)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run slide-rule --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 16 -->
+      <article class="corpus-entry" id="prony-cadastre" data-period="industrial" data-search="prony-cadastre gaspard de prony catastro tablas humanas diferencias finitas paris">
+        <h2>16. Fábrica de cálculo del Catastro de Prony (Nivel 3)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>prony-cadastre</code></dd>
+          <dt>Época y tradición</dt><dd>París, Francia revolucionaria (1790s)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Notice sur les grandes tables… du Cadastre</em> (1801)</dd>
+          <dt>Soporte original</dt><dd>Formularios impresos pautados por columnas de diferencias finitas</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/prony_cadastre/algorithm.py</code></dd>
+        </dl>
+        <p>Reconstruye el trabajo diario del tercer nivel jerárquico del Bureau du Cadastre: a partir de los valores y diferencias iniciales (<span class="math"><var>y</var>, Δ<sup>1</sup>, Δ<sup>2</sup>, Δ<sup>3</sup></span>) entregados por el Nivel 2, el calculador tabula la secuencia entera empleando exclusivamente adiciones en cascada.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">y₀ = 0, Δ¹ = 0,01, Δ² = −0,0001, Δ³ = 10⁻⁶, 5 pasos</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">0.000000, 0.009901, 0.019704, 0.029410, 0.039020, 0.048535</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">y₅ = 0.048535 (polinomio cúbico exacto)</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto en diferencias finitas)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run prony-cadastre --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="prony-cadastre">
+          <summary>Ver traza ejecutada del motor Python (17 pasos · coste histórico: 15)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run prony-cadastre --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 17 -->
+      <article class="corpus-entry" id="babbage-engine" data-period="industrial" data-search="babbage-engine charles babbage maquina de diferencias diferencias finitas engranajes">
+        <h2>17. Máquina de Diferencias N.º 2 de Charles Babbage</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>babbage-engine</code></dd>
+          <dt>Época y tradición</dt><dd>Londres, Inglaterra victoriana (1847–1849)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Planos de Babbage y reconstrucción mecánica del Science Museum de Londres</dd>
+          <dt>Soporte original</dt><dd>Columnas acopladas de ruedas decimales y levas (fases pares sobre impares e impares sobre pares)</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/babbage_difference_engine/algorithm.py</code></dd>
+        </dl>
+        <p>Emula el ciclo de dos fases de adición entre columnas pares e impares para tabular el polinomio <span class="math"><var>y</var> = <var>x</var><sup>2</sup> + <var>x</var> + 41</span> a partir de los registros iniciales <span class="math"><var>C</var><sub>0</sub> = 41</span>, <span class="math"><var>C</var><sub>1</sub> = 2</span> y <span class="math"><var>C</var><sub>2</sub> = 2</span> sin ejecutar ninguna multiplicación.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">C₀ = 41, C₁ = 2, C₂ = 2; 5 ciclos</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">y(5) = 71</span> (secuencia: 41, 43, 47, 53, 61, 71)</td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">5² + 5 + 41 = 71</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 (exacto)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run babbage-engine --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="babbage-engine">
+          <summary>Ver traza ejecutada del motor Python (16 pasos · coste histórico: 10)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run babbage-engine --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 18 -->
+      <article class="corpus-entry" id="galton-quincunx" data-period="industrial" data-search="galton-quincunx francis galton tablero distribucion normal binomial probabilidad">
+        <h2>18. Quincunx de Francis Galton</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>galton-quincunx</code></dd>
+          <dt>Época y tradición</dt><dd>Londres, Inglaterra (1873; publicado en <em>Natural Inheritance</em>, 1889)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Descripción constructiva y tablas experimentales de Galton</dd>
+          <dt>Soporte original</dt><dd>Caja vertical con matriz triangular de clavos y casilleros inferiores</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/galton_quincunx/algorithm.py</code></dd>
+        </dl>
+        <p>Dispositivo físico analógico-estocástico donde cada munición realiza una secuencia de rebotes binarios simétricos (<span class="math"><var>p</var> = 0,5</span>) al atravesar <span class="math"><var>n</var></span> filas de clavos, aproximando físicamente la distribución binomial <span class="math">B(<var>n</var>; 0,5)</span>.</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">100 municiones, 10 filas de clavos (semilla determinista 42)</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">casilleros = [0, 3, 2, 10, 25, 13, 22, 20, 5, 0, 0] (media muestral = 5.14)</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">Binomial B(10; 0,5): media teórica = 5,00, σ = 1,58</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">Proceso estocástico (desvío muestral de media = 0.14)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run galton-quincunx --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="galton-quincunx">
+          <summary>Ver traza ejecutada del motor Python (102 pasos · coste histórico: 1000)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run galton-quincunx --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 19 -->
+      <article class="corpus-entry" id="shanks-pi" data-period="industrial" data-search="shanks-pi william shanks pi 707 digitos machin ferguson royal society 1873">
+        <h2>19. Cálculo manual de π de William Shanks (esquema de Machin)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>shanks-pi</code></dd>
+          <dt>Época y tradición</dt><dd>Houghton-le-Spring, Inglaterra (1873)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — Comunicaciones a la <em>Royal Society of London</em> (1873)</dd>
+          <dt>Soporte original</dt><dd>Pliegos manuscritos de aritmética entera escalada</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/shanks_pi/algorithm.py</code></dd>
+        </dl>
+        <p>Durante más de quince años, Shanks evaluó a mano la fórmula de John Machin con aritmética entera escalada para publicar 707 decimales de <span class="math">π</span>:</p>
+        <div class="equation">
+          <span class="frac"><span class="num">π</span><span class="den">4</span></span> = 4 · arctan(<span class="frac"><span class="num">1</span><span class="den">5</span></span>) − arctan(<span class="frac"><span class="num">1</span><span class="den">239</span></span>)
+        </div>
+        <p>En 1944, D. F. Ferguson descubrió que Shanks había cometido un error de acarreo en el decimal 528, invalidando las cifras posteriores. El módulo Python reconstruye la aritmética entera con 10 dígitos de guarda y divisiones sucesivas por 25 y por 57 121 (<span class="math">239<sup>2</sup></span>).</p>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">20 decimales (+ 10 dígitos de guarda) en enteros escalados</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">3.14159265358979323846</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">3.14159265358979323846</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">0 en los 20 decimales</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run shanks-pi --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="shanks-pi">
+          <summary>Ver traza ejecutada del motor Python (55 pasos · coste histórico: 78)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run shanks-pi --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <!-- 20 -->
+      <article class="corpus-entry" id="runge-kutta" data-period="industrial" data-search="runge-kutta martin kutta rk4 ecuaciones diferenciales 1901 hoja integracion punto fijo">
+        <h2>20. Hoja de integración numérica RK4 de Martin Kutta (1901)</h2>
+        <dl class="meta">
+          <dt>Identificador CLI</dt><dd><code>runge-kutta</code></dd>
+          <dt>Época y tradición</dt><dd>Aquisgrán / Stuttgart, Alemania (1901)</dd>
+          <dt>Nivel de evidencia</dt><dd><strong>Nivel A</strong> — <em>Zeitschrift für Mathematik und Physik</em>, vol. 46 (1901)</dd>
+          <dt>Soporte original</dt><dd>Formulario tabular con columnas de incrementos ponderados y redondeo intermedio en punto fijo</dd>
+          <dt>Módulo Python</dt><dd><code>src/de_rerum_computabilium/reconstructions/runge_kutta/algorithm.py</code></dd>
+        </dl>
+        <p>Martin Kutta formuló el esquema clásico de cuarto orden para ecuaciones diferenciales ordinarias <span class="math"><var>dy</var>/<var>dx</var> = <var>f</var>(<var>x</var>, <var>y</var>)</span>. La reconstrucción utiliza <code>FixedDecimal</code> a 5 decimales para modelar el redondeo en cada subincremento del formulario manual de 1901:</p>
+        <div class="equation">
+          Δ<var>y</var> = <span class="frac"><span class="num">1</span><span class="den">6</span></span> (Δ' + 2Δ'' + 2Δ''' + Δ''''),
+          &nbsp;&nbsp;&nbsp;
+          <var>y</var><sub><var>n</var>+1</sub> = <var>y</var><sub><var>n</var></sub> + Δ<var>y</var>
+        </div>
+        <div class="table-wrap">
+          <table class="clocks-table">
+            <tbody>
+              <tr><td>Entradas canónicas</td><td><span class="mono">dy/dx = y, y₀ = 1,0, paso h = 0,1, redondeo fijo a 5 decimales</span></td></tr>
+              <tr><td>Reloj histórico</td><td><span class="mono">1.10517</span></td></tr>
+              <tr><td>Reloj moderno</td><td><span class="mono">e^0,1 ≈ 1.1051709181</span></td></tr>
+              <tr><td>Error residual</td><td><span class="mono">9.18e-07 (abs.)</span></td></tr>
+              <tr><td>Comando CLI</td><td><code>drc run runge-kutta --mode trace</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <details class="trace-box" data-trace-id="runge-kutta">
+          <summary>Ver traza ejecutada del motor Python (7 pasos · coste histórico: 16)</summary>
+          <div class="trace-body"><noscript>Ejecute <code>drc run runge-kutta --mode trace</code> para inspeccionar los pasos.</noscript></div>
+        </details>
+      </article>
+
+      <nav class="page-nav" aria-label="Navegación entre secciones">
+        <a href="../methodology/">← Anterior: III. Metodología</a>
+        <a href="../historical-arithmetic/">Siguiente: V. Aritmética histórica →</a>
+      </nav>
+
+      <footer class="site-footer">
+        <p><strong>Dominio público — CC0 1.0 Universal.</strong> El código propio, los ensayos, las reconstrucciones y este sitio estático se dedican al dominio público bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> (texto legal completo en <a href="https://github.com/lorenhey/de-rerum-computabilium/blob/main/LICENSE"><code>LICENSE</code></a>).</p>
+        <p>Las dependencias externas de Python declaradas en <code>pyproject.toml</code> conservan sus licencias originales.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

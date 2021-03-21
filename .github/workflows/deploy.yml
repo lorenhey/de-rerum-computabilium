@@ -29,15 +29,15 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies
+      - name: Install package and verify tests
         run: |
           python -m pip install --upgrade pip
           pip install -e .
-          pip install "mkdocs-material>=9.5"
+          pytest
 
-      - name: Build documentation
+      - name: Export verified traces for static site
         run: |
-          mkdocs build --strict
+          python scripts/export_traces.py
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -45,7 +45,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './site'
+          path: './docs'
 
       - name: Deploy to GitHub Pages
         id: deployment
