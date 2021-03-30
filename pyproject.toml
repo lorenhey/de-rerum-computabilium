@@ -1,7 +1,7 @@
 [project]
 name = "de-rerum-computabilium"
-version = "0.1.0"
-description = "Historia material y ejecutable del cálculo numérico: veinte procedimientos históricos reconstruidos en Python."
+version = "1.4.0"
+description = "Implementaciones en Python de 20 procedimientos históricos de cálculo numérico con traza de operaciones y CLI / Python implementations of 20 historical numerical calculation procedures with operation tracing and CLI."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"

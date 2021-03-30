@@ -1,6 +1,7 @@
 # drc/__init__.py
 """
 DE RERUM COMPUTABILIUM
+Historia ejecutable del cálculo numérico.
 An executable history of calculation.
 """
-__version__ = "0.1.0"
+__version__ = "1.4.0"
