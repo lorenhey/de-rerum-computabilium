@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Metodología — DE RERUM COMPUTABILIUM</title>
+  <meta name="description" content="Escala de evidencia reconstructiva, arquitectura real del motor de trazas en Python y protocolo de validación numérica.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3E%CE%94%3C/text%3E%3C/svg%3E">
+  <script>
+  (function(){try{var s=localStorage.getItem("drc-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-inner">
+        <div>
+          <p class="site-title"><a href="../">DE RERUM COMPUTABILIUM</a></p>
+          <p class="site-subtitle">Historia material y ejecutable del cálculo numérico</p>
+        </div>
+
+        <nav aria-label="Secciones de la obra">
+          <p class="nav-section-title">Índice</p>
+          <ul class="nav-list">
+            <li><a href="../"><span class="nav-num">I.</span> Inicio</a></li>
+            <li><a href="../philosophy/"><span class="nav-num">II.</span> Filosofía</a></li>
+            <li><a href="./" aria-current="page"><span class="nav-num">III.</span> Metodología</a></li>
+            <li><a href="../corpus/"><span class="nav-num">IV.</span> Corpus (20)</a></li>
+            <li><a href="../historical-arithmetic/"><span class="nav-num">V.</span> Aritmética histórica</a></li>
+            <li><a href="../computational-media/"><span class="nav-num">VI.</span> Soportes físicos</a></li>
+            <li><a href="../bibliography/"><span class="nav-num">VII.</span> Bibliografía</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-control">
+          <span class="theme-control-label" id="theme-label">Apariencia</span>
+          <div class="theme-group" role="group" aria-labelledby="theme-label">
+            <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+            <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/lorenhey/de-rerum-computabilium">Repositorio en GitHub</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0 1.0)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="contenido" class="content">
+      <header class="page-header">
+        <p class="page-kicker">Sección III · Método y arquitectura</p>
+        <h1>Metodología y motor de trazas</h1>
+        <p class="lead">Documentar lo comprobado en la fuente, aislar lo inferido para hacerlo ejecutable y cuantificar cada paso registrado.</p>
+      </header>
+
+      <section aria-labelledby="niveles">
+        <h2 id="niveles">1. Niveles de certeza reconstructiva</h2>
+        <p>Las fuentes históricas varían enormemente en su grado de detalle procedural. Una tablilla paleobabilónica puede exhibir el resultado sin enunciar la regla general; un tratado renacentista puede imprimir una tabla sin especificar sus redondeos intermedios; una memoria victoriana puede consignar únicamente las sumas finales.</p>
+        <p>Para separar lo estrictamente documentado de lo reconstruido por inferencia, cada entrada del corpus se clasifica en cuatro niveles:</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Taxonomía de niveles de evidencia aplicada en el corpus.</caption>
+            <thead>
+              <tr>
+                <th class="nowrap">Nivel</th>
+                <th>Denominación</th>
+                <th>Criterio historiográfico</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="nowrap"><strong>Nivel A</strong></td>
+                <td>Reconstrucción directa de fuente primaria</td>
+                <td>El procedimiento figura descrito paso a paso en la fuente original o artefacto conservado y puede codificarse de modo casi literal.</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><strong>Nivel B</strong></td>
+                <td>Procedimiento reconstruido por contexto</td>
+                <td>El método matemático general está bien establecido, pero ciertos pasos operativos menores (como redondeos intermedios o selección de parámetros) se deducen del contexto documental.</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><strong>Nivel C</strong></td>
+                <td>Reconstrucción analítica plausible</td>
+                <td>La relación matemática subyacente es conocida, aunque la secuencia exacta de cálculo se perdió; se implementa un flujo materialmente verosímil.</td>
+              </tr>
+              <tr>
+                <td class="nowrap"><strong>Nivel D</strong></td>
+                <td>Implementación experimental hipotética</td>
+                <td>Reconstrucción a partir de evidencia fragmentaria para evaluar cómo pudo ejecutarse un cómputo dado con las herramientas de la época.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="trace-engine">
+        <h2 id="trace-engine">2. Arquitectura real del motor de trazas</h2>
+        <p>El núcleo de ejecución definido en <code>src/de_rerum_computabilium/core/trace.py</code> no devuelve únicamente el resultado final: cada reconstrucción retorna un objeto <code>Trace</code> compuesto por una secuencia ordenada de instancias <code>TraceStep</code> (basadas en <code>pydantic.BaseModel</code>):</p>
+
+        <pre><code>class TraceStep(BaseModel):
+    step_index: int
+    operation: str
+    operands: list[Any]
+    result: Any
+    precision: Optional[str] = None
+    annotation: Optional[str] = None
+    cost: Optional[int] = 1
+
+class Trace(BaseModel):
+    method_name: str
+    historical_era: str
+    steps: List[TraceStep] = []
+
+    def add_step(self, operation: str, operands: list[Any], result: Any,
+                 precision: str = None, annotation: str = None, cost: int = 1): ...
+
+    def total_cost(self) -&gt; int:
+        return sum(step.cost for step in self.steps if step.cost)</code></pre>
+
+        <p>El módulo <code>core/arithmetic.py</code> aporta tipos auxiliares de representación histórica —<code>Sexagesimal</code> (base 60 con parte entera y fraccionaria) y <code>FixedDecimal</code> (aritmética decimal de punto fijo almacenada como entero escalado)—, mientras que <code>core/tables.py</code> implementa <code>DifferenceTable</code> y <code>LookupTable</code>, y <code>core/worksheet.py</code> exporta cualquier traza a una hoja imprimible en Markdown mediante <code>drc run &lt;id&gt; --worksheet</code>.</p>
+
+        <h3 id="costes">Criterio de ponderación de costes</h3>
+        <p>En la implementación actual, cada algoritmo asigna directamente un entero <code>cost</code> en sus llamadas a <code>trace.add_step(...)</code>: los pasos de inicialización y lectura llevan coste <code>0</code>, las sumas, restas, desplazamientos y movimientos de cuentas suelen ponderar <code>1</code>, y las operaciones compuestas o iterativas costosas (extracciones de raíz, expansiones algebraicas, consultas con interpolación o caída de municiones por filas) registran pesos enteros mayores según la complejidad local del paso.</p>
+
+        <div class="table-wrap">
+          <table>
+            <caption>Escala de referencia conceptual para ponderación relativa del esfuerzo manual (los pesos concretos de cada algoritmo se declaran en su archivo <code>algorithm.py</code>).</caption>
+            <thead>
+              <tr>
+                <th>Tipo de operación</th>
+                <th class="num-col">Referencia</th>
+                <th>Motivo operativo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inicialización / lectura de estado</td>
+                <td class="num-col">0</td>
+                <td>Preparación de registros o transcripción del resultado final.</td>
+              </tr>
+              <tr>
+                <td>Suma, resta o desplazamiento de columna</td>
+                <td class="num-col">1</td>
+                <td>Operación directa con baja carga de memoria intermedia.</td>
+              </tr>
+              <tr>
+                <td>Consulta en tabla / división corta / promedio</td>
+                <td class="num-col">2–3</td>
+                <td>Búsqueda visual en columna impresa o división por enteros pequeños.</td>
+              </tr>
+              <tr>
+                <td>Multiplicación compuesta / actualización de coeficientes</td>
+                <td class="num-col">3–6</td>
+                <td>Productos parciales múltiples con suma y acarreo sostenido.</td>
+              </tr>
+              <tr>
+                <td>Extracción de raíz o combinación trigonométrica</td>
+                <td class="num-col">5–10</td>
+                <td>Procedimiento iterativo de alta carga cognitiva y propenso a error.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="note-block"><strong>Transparencia metodológica:</strong> el valor devuelto por <code>trace.total_cost()</code> no representa una constante física universal ni minutos absolutos de trabajo; constituye una métrica auditable de unidades operacionales definida explícitamente en el código de cada reconstrucción.</p>
+      </section>
+
+      <section aria-labelledby="validacion">
+        <h2 id="validacion">3. Protocolo de validación numérica</h2>
+        <p>La verificación del repositorio combina pruebas unitarias automatizadas con <code>pytest</code> (<code>tests/test_reconstructions.py</code>) y la exportación verificada de trazas (<code>scripts/export_traces.py</code>), contrastando tres referencias cuando corresponde:</p>
+        <ol>
+          <li><strong>Valor documentado en la fuente</strong>: por ejemplo, <span class="math">1;24,51,10</span> en la tablilla YBC 7289 (<span class="math">≈ 1,41421296</span>) o la cota inferior <span class="math">3 + 10/71</span> de Arquímedes.</li>
+          <li><strong>Valor de la simulación histórica</strong>: salida real producida por el módulo correspondiente en <code>src/de_rerum_computabilium/reconstructions/</code>.</li>
+          <li><strong>Valor del Reloj moderno</strong>: evaluación de referencia en Python (<code>math</code>, <code>fractions</code> o fórmula exacta).</li>
+        </ol>
+
+        <div class="equation">
+          Error histórico = |<var>V</var><sub>fuente</sub> − <var>V</var><sub>simulado</sub>|<br>
+          Error residual del método = |<var>V</var><sub>simulado</sub> − <var>V</var><sub>moderno</sub>|
+        </div>
+
+        <p>Toda discrepancia relevante entre el valor fuente, el código simulado y la referencia moderna se conserva y explica en la ficha correspondiente del <a href="../corpus/">Corpus</a>, señalando si obedece a redondeo de época, granularidad de una tabla, error humano documentado o limitación de precisión del tipo numérico empleado.</p>
+      </section>
+
+      <nav class="page-nav" aria-label="Navegación entre secciones">
+        <a href="../philosophy/">← Anterior: II. Filosofía</a>
+        <a href="../corpus/">Siguiente: IV. Corpus (20) →</a>
+      </nav>
+
+      <footer class="site-footer">
+        <p><strong>Dominio público — CC0 1.0 Universal.</strong> El código propio, los ensayos, las reconstrucciones y este sitio estático se dedican al dominio público bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> (texto legal completo en <a href="https://github.com/lorenhey/de-rerum-computabilium/blob/main/LICENSE"><code>LICENSE</code></a>).</p>
+        <p>Las dependencias externas de Python declaradas en <code>pyproject.toml</code> conservan sus licencias originales.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

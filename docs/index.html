@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DE RERUM COMPUTABILIUM — Historia material y ejecutable del cálculo</title>
+  <meta name="description" content="Historia ejecutable y material del cálculo numérico: veinte procedimientos históricos reconstruidos en Python con registro de operaciones y contraste moderno.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3E%CE%94%3C/text%3E%3C/svg%3E">
+  <script>
+  (function(){try{var s=localStorage.getItem("drc-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-inner">
+        <div>
+          <p class="site-title"><a href="./">DE RERUM COMPUTABILIUM</a></p>
+          <p class="site-subtitle">Historia material y ejecutable del cálculo numérico</p>
+        </div>
+
+        <nav aria-label="Secciones de la obra">
+          <p class="nav-section-title">Índice</p>
+          <ul class="nav-list">
+            <li><a href="./" aria-current="page"><span class="nav-num">I.</span> Inicio</a></li>
+            <li><a href="philosophy/"><span class="nav-num">II.</span> Filosofía</a></li>
+            <li><a href="methodology/"><span class="nav-num">III.</span> Metodología</a></li>
+            <li><a href="corpus/"><span class="nav-num">IV.</span> Corpus (20)</a></li>
+            <li><a href="historical-arithmetic/"><span class="nav-num">V.</span> Aritmética histórica</a></li>
+            <li><a href="computational-media/"><span class="nav-num">VI.</span> Soportes físicos</a></li>
+            <li><a href="bibliography/"><span class="nav-num">VII.</span> Bibliografía</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-control">
+          <span class="theme-control-label" id="theme-label">Apariencia</span>
+          <div class="theme-group" role="group" aria-labelledby="theme-label">
+            <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+            <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/lorenhey/de-rerum-computabilium">Repositorio en GitHub</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0 1.0)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="contenido" class="content">
+      <header class="page-header">
+        <p class="page-kicker">Sección I · Monografía ejecutable</p>
+        <h1>DE RERUM COMPUTABILIUM</h1>
+        <p class="lead">Sobre la naturaleza de las cosas computables: una historia material y ejecutable del cálculo numérico.</p>
+      </header>
+
+      <section aria-labelledby="manifiesto">
+        <h2 id="manifiesto">1. Objeto del proyecto</h2>
+        <p>Detrás de cada resultado numérico contemporáneo existe una historia de trabajo humano, restricciones físicas y soportes materiales. El software moderno oculta ese esfuerzo: una llamada como <code>math.log(x)</code> o <code>np.sin(x)</code> devuelve una respuesta en nanosegundos, borrando el hecho de que disponer de una tabla de logaritmos exigió décadas de cómputo manual, comprobación cruzada, corrección tipográfica e impresión.</p>
+        <p><strong>DE RERUM COMPUTABILIUM</strong> reconstruye el coste material, procedimental y humano del cálculo previo a la computadora electrónica. En lugar de presentar fórmulas abstractas desvinculadas de su ejecución, el repositorio implementa paso a paso veinte procedimientos históricos, registra sus operaciones elementales y contrasta cada salida con un cálculo analítico moderno.</p>
+      </section>
+
+      <section aria-labelledby="pilares">
+        <h2 id="pilares">2. Tres dimensiones de cada reconstrucción</h2>
+        <p>Cada entrada del repositorio trata la computación como un procedimiento físico situado en el tiempo, articulado en tres ejes verificables:</p>
+        <dl class="structured">
+          <dt>1. El procedimiento histórico</dt>
+          <dd>Se codifica la secuencia operativa documentada en la fuente (por ejemplo, la extracción de raíz cúbica sobre tablero de varillas en la China Han, o las sustracciones sucesivas de John Napier), distinguiendo explícitamente qué dicta la fuente y qué se abstrae para hacerlo ejecutable.</dd>
+          <dt>2. El soporte material y sus restricciones</dt>
+          <dd>El cálculo depende de su medio: numeración sexagesimal sobre arcilla húmeda en Babilonia, duplicación sobre papiro en Egipto, cuentas biquinarias en el <em>suanpan</em>, tablas trigonométricas con resolución de un minuto de arco o registros mecánicos de ruedas dentadas.</dd>
+          <dt>3. El registro del trabajo computacional</dt>
+          <dd>Mediante el motor de trazas (<code>Trace</code> y <code>TraceStep</code>), cada operación elemental, sus operandos, su resultado intermedio y una ponderación entera de esfuerzo quedan registrados para inspección por línea de comandos o en hojas de trabajo imprimibles.</dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="dos-relojes">
+        <h2 id="dos-relojes">3. El enfoque de los Dos Relojes</h2>
+        <p>Para evitar tanto el presentismo (juzgar un método antiguo como primitivo frente a un procesador moderno) como la idealización acrítica, cada procedimiento se observa bajo dos referencias simultáneas:</p>
+        <ul>
+          <li><strong>Reloj histórico</strong>: ejecuta la secuencia procedural con la base, el tipo aritmético y las limitaciones del soporte original, contabilizando los pasos y el esfuerzo operacional.</li>
+          <li><strong>Reloj moderno</strong>: evalúa el mismo problema con bibliotecas numéricas actuales para cuantificar el error residual y señalar cualquier discrepancia relevante (incluidos los límites de la propia coma flotante IEEE-754 cuando se intenta emular aritmética manual de alta precisión, como en los 54 radicales de Henry Briggs).</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="catalogo">
+        <h2 id="catalogo">4. Catálogo de las 20 reconstrucciones</h2>
+        <p>La tabla siguiente resume las veinte reconstrucciones ejecutables presentes en el paquete Python. Cada enlace abre la ficha completa y su traza ejecutada en la sección <a href="corpus/">Corpus</a>.</p>
+        <div class="table-wrap">
+          <table>
+            <caption>Resumen cronológico del corpus ejecutable (costes correspondientes a las entradas canónicas del CLI).</caption>
+            <thead>
+              <tr>
+                <th class="num-col">#</th>
+                <th>Época / Tradición</th>
+                <th>Procedimiento</th>
+                <th>Soporte original</th>
+                <th class="num-col">Pasos</th>
+                <th class="num-col">Coste</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-col">1</td>
+                <td class="nowrap">Babilonia (c. 1750 a.C.)</td>
+                <td><a href="corpus/#babylonian-sqrt">Raíz cuadrada de 2 (YBC 7289)</a></td>
+                <td>Tablilla de arcilla cuneiforme</td>
+                <td class="num-col">7</td>
+                <td class="num-col">8</td>
+              </tr>
+              <tr>
+                <td class="num-col">2</td>
+                <td class="nowrap">Egipto (c. 1550 a.C.)</td>
+                <td><a href="corpus/#egyptian-multiplication">Multiplicación por duplicación (Rhind)</a></td>
+                <td>Papiro y escritura hierática</td>
+                <td class="num-col">11</td>
+                <td class="num-col">9</td>
+              </tr>
+              <tr>
+                <td class="num-col">3</td>
+                <td class="nowrap">Grecia (c. 300 a.C.)</td>
+                <td><a href="corpus/#euclid-gcd">Antifairesis / MCD (Euclides)</a></td>
+                <td>Segmentos geométricos</td>
+                <td class="num-col">13</td>
+                <td class="num-col">11</td>
+              </tr>
+              <tr>
+                <td class="num-col">4</td>
+                <td class="nowrap">Siracusa (c. 250 a.C.)</td>
+                <td><a href="corpus/#archimedes-pi">Exhaución de polígonos para π (Arquímedes)</a></td>
+                <td>Papiro y razones fraccionarias</td>
+                <td class="num-col">6</td>
+                <td class="num-col">16</td>
+              </tr>
+              <tr>
+                <td class="num-col">5</td>
+                <td class="nowrap">China Han (s. I d.C.)</td>
+                <td><a href="corpus/#jiuzhang-cuberoot">Raíz cúbica <em>Kai Lifang Shu</em></a></td>
+                <td>Tablero de varillas (<em>chousuan</em>)</td>
+                <td class="num-col">16</td>
+                <td class="num-col">15</td>
+              </tr>
+              <tr>
+                <td class="num-col">6</td>
+                <td class="nowrap">Alejandría (c. 150 d.C.)</td>
+                <td><a href="corpus/#ptolemy-chords">Tabla de cuerdas (Ptolomeo)</a></td>
+                <td>Manuscrito sexagesimal (<em>R</em> = 60)</td>
+                <td class="num-col">9</td>
+                <td class="num-col">37</td>
+              </tr>
+              <tr>
+                <td class="num-col">7</td>
+                <td class="nowrap">Bagdad (c. 820 d.C.)</td>
+                <td><a href="corpus/#alkhwarizmi-quadratic">Completamiento del cuadrado (Al-Juarismi)</a></td>
+                <td>Álgebra retórica y geometría</td>
+                <td class="num-col">6</td>
+                <td class="num-col">9</td>
+              </tr>
+              <tr>
+                <td class="num-col">8</td>
+                <td class="nowrap">Oxford (c. 1330)</td>
+                <td><a href="corpus/#merton-mean-speed">Teorema de la velocidad media (Merton)</a></td>
+                <td>Pergamino escolástico</td>
+                <td class="num-col">3</td>
+                <td class="num-col">3</td>
+              </tr>
+              <tr>
+                <td class="num-col">9</td>
+                <td class="nowrap">Kerala, India (s. XIV)</td>
+                <td><a href="corpus/#madhava-sine">Serie infinita de senos (Madhava)</a></td>
+                <td>Hojas de palma (<em>ola</em>)</td>
+                <td class="num-col">7</td>
+                <td class="num-col">17</td>
+              </tr>
+              <tr>
+                <td class="num-col">10</td>
+                <td class="nowrap">China Ming (s. XIV)</td>
+                <td><a href="corpus/#suanpan-addition">Suma mecánica en ábaco <em>Suanpan</em></a></td>
+                <td>Marco de madera, cuentas 2:5</td>
+                <td class="num-col">15</td>
+                <td class="num-col">9</td>
+              </tr>
+              <tr>
+                <td class="num-col">11</td>
+                <td class="nowrap">Europa (c. 1580)</td>
+                <td><a href="corpus/#prosthaphaeresis">Prostaféresis trigonométrica</a></td>
+                <td>Tablas de cosenos a mano</td>
+                <td class="num-col">7</td>
+                <td class="num-col">8</td>
+              </tr>
+              <tr>
+                <td class="num-col">12</td>
+                <td class="nowrap">Escocia (1614 / 1619)</td>
+                <td><a href="corpus/#napier-logarithm">Tablas de logaritmos (Napier)</a></td>
+                <td>Progresión truncada (<em>R</em> = 10<sup>7</sup>)</td>
+                <td class="num-col">101</td>
+                <td class="num-col">100</td>
+              </tr>
+              <tr>
+                <td class="num-col">13</td>
+                <td class="nowrap">Londres (1624)</td>
+                <td><a href="corpus/#briggs-logarithm">Logaritmos decimales (Briggs)</a></td>
+                <td>54 radicaciones sucesivas manuales</td>
+                <td class="num-col">58</td>
+                <td class="num-col">542</td>
+              </tr>
+              <tr>
+                <td class="num-col">14</td>
+                <td class="nowrap">Cambridge (1669)</td>
+                <td><a href="corpus/#newton-algebraic">Sustitución algebraica iterativa (Newton)</a></td>
+                <td>Manuscrito en series polinómicas</td>
+                <td class="num-col">11</td>
+                <td class="num-col">97</td>
+              </tr>
+              <tr>
+                <td class="num-col">15</td>
+                <td class="nowrap">Europa (s. XVII–XX)</td>
+                <td><a href="corpus/#slide-rule">Multiplicación con regla de cálculo</a></td>
+                <td>Escalas logarítmicas C y D</td>
+                <td class="num-col">5</td>
+                <td class="num-col">4</td>
+              </tr>
+              <tr>
+                <td class="num-col">16</td>
+                <td class="nowrap">París (1790s)</td>
+                <td><a href="corpus/#prony-cadastre">Catastro de Prony (Nivel 3)</a></td>
+                <td>Formularios de diferencias finitas</td>
+                <td class="num-col">17</td>
+                <td class="num-col">15</td>
+              </tr>
+              <tr>
+                <td class="num-col">17</td>
+                <td class="nowrap">Londres (1847–1849)</td>
+                <td><a href="corpus/#babbage-engine">Máquina de Diferencias N.º 2 (Babbage)</a></td>
+                <td>Columnas de ruedas dentadas</td>
+                <td class="num-col">16</td>
+                <td class="num-col">10</td>
+              </tr>
+              <tr>
+                <td class="num-col">18</td>
+                <td class="nowrap">Londres (1873)</td>
+                <td><a href="corpus/#galton-quincunx">Quincunx de Galton</a></td>
+                <td>Tablero vertical de clavos</td>
+                <td class="num-col">102</td>
+                <td class="num-col">1000</td>
+              </tr>
+              <tr>
+                <td class="num-col">19</td>
+                <td class="nowrap">Inglaterra (1873)</td>
+                <td><a href="corpus/#shanks-pi">Cálculo manual de π (Shanks / Machin)</a></td>
+                <td>Papel, pluma y aritmética entera</td>
+                <td class="num-col">55</td>
+                <td class="num-col">78</td>
+              </tr>
+              <tr>
+                <td class="num-col">20</td>
+                <td class="nowrap">Alemania (1901)</td>
+                <td><a href="corpus/#runge-kutta">Hoja de integración RK4 (Kutta)</a></td>
+                <td>Formulario tabular en punto fijo</td>
+                <td class="num-col">7</td>
+                <td class="num-col">16</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="uso-cli">
+        <h2 id="uso-cli">5. Instalación y ejecución por línea de comandos</h2>
+        <p>El paquete requiere Python 3.12 o superior y expone la interfaz de línea de comandos <code>drc</code>:</p>
+        <pre><code>git clone https://github.com/lorenhey/de-rerum-computabilium.git
+cd de-rerum-computabilium
+pip install -e .
+
+# Listar las 20 reconstrucciones registradas
+drc list
+
+# Consultar época, disciplina e identificador de una entrada
+drc show babylonian-sqrt
+
+# Ejecutar el procedimiento e imprimir la traza paso a paso
+drc run babylonian-sqrt --mode trace
+
+# Exportar una hoja de trabajo imprimible en Markdown
+drc run babbage-engine --worksheet</code></pre>
+      </section>
+
+      <section aria-labelledby="estructura">
+        <h2 id="estructura">6. Plan de la documentación</h2>
+        <ul>
+          <li><a href="philosophy/"><strong>Filosofía</strong></a>: fundamentos materiales del cálculo, la dialéctica de los Dos Relojes, la figura histórica del calculador humano y la fábrica de tablas de Prony.</li>
+          <li><a href="methodology/"><strong>Metodología</strong></a>: escala de evidencia reconstructiva (Niveles A–D), estructura real de <code>Trace</code> / <code>TraceStep</code> y protocolo de contraste numérico.</li>
+          <li><a href="corpus/"><strong>Corpus de Reconstrucciones</strong></a>: fichas detalladas de los 20 procedimientos con filtro interactivo y trazas verificadas del motor Python.</li>
+          <li><a href="historical-arithmetic/"><strong>Aritmética histórica</strong></a>: notación sexagesimal babilónica, fracciones unitarias egipcias, varillas chinas <em>chousuan</em>, interpolación tabular y punto fijo.</li>
+          <li><a href="computational-media/"><strong>Soportes físicos</strong></a>: cronología y análisis de restricciones materiales desde la arcilla húmeda hasta los engranajes de acarreo anticipado.</li>
+          <li><a href="bibliography/"><strong>Bibliografía y fuentes</strong></a>: ediciones críticas primarias y bibliografía secundaria especializada.</li>
+        </ul>
+      </section>
+
+      <nav class="page-nav" aria-label="Navegación entre secciones">
+        <span></span>
+        <a href="philosophy/">Siguiente: II. Filosofía →</a>
+      </nav>
+
+      <footer class="site-footer">
+        <p><strong>Dominio público — CC0 1.0 Universal.</strong> El código propio, los ensayos, las reconstrucciones y este sitio estático se dedican al dominio público bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> (texto legal completo en <a href="https://github.com/lorenhey/de-rerum-computabilium/blob/main/LICENSE"><code>LICENSE</code></a>).</p>
+        <p>Las dependencias externas de Python declaradas en <code>pyproject.toml</code> (como <code>click</code>, <code>numpy</code>, <code>pydantic</code>, <code>pyyaml</code>, <code>rich</code>, <code>scipy</code> y <code>pytest</code>) no están incluidas en este sitio y conservan sus licencias originales.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="assets/site.js"></script>
+</body>
+</html>

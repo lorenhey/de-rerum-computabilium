@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aritmética histórica — DE RERUM COMPUTABILIUM</title>
+  <meta name="description" content="Sistemas numéricos históricos: sexagesimal babilónico, fracciones unitarias egipcias, varillas chinas chousuan, interpolación tabular y punto fijo.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23fff'%3E%CE%94%3C/text%3E%3C/svg%3E">
+  <script>
+  (function(){try{var s=localStorage.getItem("drc-theme");var m=(s==="light"||s==="dark"||s==="system")?s:"system";var r=m==="system"?(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):m;document.documentElement.setAttribute("data-theme-mode",m);document.documentElement.setAttribute("data-theme",r);document.documentElement.style.colorScheme=r;}catch(e){}})();
+  </script>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Ir al contenido principal</a>
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navegación principal">
+      <div class="sidebar-inner">
+        <div>
+          <p class="site-title"><a href="../">DE RERUM COMPUTABILIUM</a></p>
+          <p class="site-subtitle">Historia material y ejecutable del cálculo numérico</p>
+        </div>
+
+        <nav aria-label="Secciones de la obra">
+          <p class="nav-section-title">Índice</p>
+          <ul class="nav-list">
+            <li><a href="../"><span class="nav-num">I.</span> Inicio</a></li>
+            <li><a href="../philosophy/"><span class="nav-num">II.</span> Filosofía</a></li>
+            <li><a href="../methodology/"><span class="nav-num">III.</span> Metodología</a></li>
+            <li><a href="../corpus/"><span class="nav-num">IV.</span> Corpus (20)</a></li>
+            <li><a href="./" aria-current="page"><span class="nav-num">V.</span> Aritmética histórica</a></li>
+            <li><a href="../computational-media/"><span class="nav-num">VI.</span> Soportes físicos</a></li>
+            <li><a href="../bibliography/"><span class="nav-num">VII.</span> Bibliografía</a></li>
+          </ul>
+        </nav>
+
+        <div class="theme-control">
+          <span class="theme-control-label" id="theme-label">Apariencia</span>
+          <div class="theme-group" role="group" aria-labelledby="theme-label">
+            <button type="button" class="theme-btn" data-theme-option="system" aria-pressed="true">Sistema</button>
+            <button type="button" class="theme-btn" data-theme-option="dark" aria-pressed="false">Oscuro</button>
+            <button type="button" class="theme-btn" data-theme-option="light" aria-pressed="false">Claro</button>
+          </div>
+        </div>
+
+        <div class="sidebar-links">
+          <a href="https://github.com/lorenhey/de-rerum-computabilium">Repositorio en GitHub</a>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/">Dominio público (CC0 1.0)</a>
+        </div>
+      </div>
+    </aside>
+
+    <main id="contenido" class="content">
+      <header class="page-header">
+        <p class="page-kicker">Sección V · Sistemas numéricos</p>
+        <h1>Aritmética histórica y sistemas de representación</h1>
+        <p class="lead">El número nunca existió fuera de un sistema de signos, una base operativa y un procedimiento de redondeo.</p>
+      </header>
+
+      <section aria-labelledby="sexagesimal">
+        <h2 id="sexagesimal">1. Notación sexagesimal posicional babilónica</h2>
+        <p>Durante el periodo paleobabilónico (c. 2000–1600 a.C.) se consolidó el primer sistema de numeración estrictamente posicional, estructurado en base 60.</p>
+
+        <h3>Ausencia de separador de orden cero</h3>
+        <p>Los escribas mesopotámicos no marcaban de manera explícita la separación entre parte entera y parte fraccionaria (la notación con punto y coma <code>;</code> es una convención moderna introducida por Otto Neugebauer). Una misma secuencia de signos cuneiformes, transcrita como <code>1;24,51,10</code>, podía leerse según el contexto físico del problema como:</p>
+        <div class="equation">
+          1 + <span class="frac"><span class="num">24</span><span class="den">60</span></span> + <span class="frac"><span class="num">51</span><span class="den">3600</span></span> + <span class="frac"><span class="num">10</span><span class="den">216000</span></span> ≈ 1,41421296
+          <br>
+          o bien: 1 × 60 + 24 + <span class="frac"><span class="num">51</span><span class="den">60</span></span> + <span class="frac"><span class="num">10</span><span class="den">3600</span></span> ≈ 84,852778
+        </div>
+        <p>El orden de magnitud absoluto se infería de la geometría o economía del problema (longitud de un lado, área de un campo o volumen de excavación).</p>
+
+        <h3>División mediante tablas de recíprocos</h3>
+        <p>La división <span class="math"><var>A</var> ÷ <var>B</var></span> no se ejecutaba como división larga autónoma, sino buscando el recíproco <span class="math">1/<var>B</var></span> en tablillas normalizadas y multiplicando luego por <span class="math"><var>A</var></span>. En base 60, un entero <span class="math"><var>B</var></span> tiene recíproco finito exactamente cuando es <em>regular</em>:</p>
+        <div class="equation">
+          <var>B</var> = 2<sup><var>α</var></sup> · 3<sup><var>β</var></sup> · 5<sup><var>γ</var></sup>
+        </div>
+        <p>Para divisores irregulares (con factores primos como 7, 11 o 13), los escribas recurrían a aproximaciones acotadas o a reescribir la razón.</p>
+      </section>
+
+      <section aria-labelledby="egipcias">
+        <h2 id="egipcias">2. Fracciones unitarias egipcias</h2>
+        <p>La aritmética conservada en los papiros Rhind y de Moscú (c. 1850–1550 a.C.) expresaba toda cantidad fraccionaria como suma de fracciones unitarias de numerador 1 y denominadores estrictamente distintos entre sí, con la única excepción del signo propio para <span class="math">2/3</span>.</p>
+        <p>El comienzo del Papiro Rhind recoge la tabla de <span class="math">2/<var>n</var></span> para los denominadores impares desde 3 hasta 101, necesaria para efectuar duplicaciones repetidas sobre cantidades fraccionarias:</p>
+        <div class="equation">
+          <span class="frac"><span class="num">2</span><span class="den">5</span></span> = <span class="frac"><span class="num">1</span><span class="den">3</span></span> + <span class="frac"><span class="num">1</span><span class="den">15</span></span>
+          &nbsp;&nbsp;·&nbsp;&nbsp;
+          <span class="frac"><span class="num">2</span><span class="den">7</span></span> = <span class="frac"><span class="num">1</span><span class="den">4</span></span> + <span class="frac"><span class="num">1</span><span class="den">28</span></span>
+          &nbsp;&nbsp;·&nbsp;&nbsp;
+          <span class="frac"><span class="num">2</span><span class="den">97</span></span> = <span class="frac"><span class="num">1</span><span class="den">56</span></span> + <span class="frac"><span class="num">1</span><span class="den">679</span></span> + <span class="frac"><span class="num">1</span><span class="den">776</span></span>
+        </div>
+      </section>
+
+      <section aria-labelledby="chousuan">
+        <h2 id="chousuan">3. Varillas de cómputo chinas (<em>Chousuan</em>) y signos</h2>
+        <p>Desde al menos la dinastía Han (c. siglo II a.C.), los matemáticos chinos representaban números decimales sobre un tablero cuadriculado mediante varillas de bambú, madera o hueso. Para evitar ambigüedades entre columnas adyacentes sin emplear un símbolo gráfico para el cero, se alternaban orientaciones: vertical en unidades, centenas y decenas de millar; horizontal en decenas, millares y centenas de millar. Una casilla vacía indicaba cero.</p>
+
+        <div class="table-wrap">
+          <table class="rod-table">
+            <caption>Numerales chinos de varillas (<em>suance</em>) en orientación vertical y horizontal.</caption>
+            <thead>
+              <tr>
+                <th>Orientación</th>
+                <th>1</th>
+                <th>2</th>
+                <th>3</th>
+                <th>4</th>
+                <th>5</th>
+                <th>6</th>
+                <th>7</th>
+                <th>8</th>
+                <th>9</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Vertical</strong> (10<sup>0</sup>, 10<sup>2</sup>…)</td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="1 vertical"><line x1="20" y1="4" x2="20" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="2 vertical"><line x1="16" y1="4" x2="16" y2="23" stroke="currentColor" stroke-width="2"/><line x1="24" y1="4" x2="24" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="3 vertical"><line x1="12" y1="4" x2="12" y2="23" stroke="currentColor" stroke-width="2"/><line x1="20" y1="4" x2="20" y2="23" stroke="currentColor" stroke-width="2"/><line x1="28" y1="4" x2="28" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="4 vertical"><line x1="9" y1="4" x2="9" y2="23" stroke="currentColor" stroke-width="2"/><line x1="16" y1="4" x2="16" y2="23" stroke="currentColor" stroke-width="2"/><line x1="24" y1="4" x2="24" y2="23" stroke="currentColor" stroke-width="2"/><line x1="31" y1="4" x2="31" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="5 vertical"><line x1="6" y1="4" x2="6" y2="23" stroke="currentColor" stroke-width="2"/><line x1="13" y1="4" x2="13" y2="23" stroke="currentColor" stroke-width="2"/><line x1="20" y1="4" x2="20" y2="23" stroke="currentColor" stroke-width="2"/><line x1="27" y1="4" x2="27" y2="23" stroke="currentColor" stroke-width="2"/><line x1="34" y1="4" x2="34" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="6 vertical"><line x1="8" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="2"/><line x1="20" y1="9" x2="20" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="7 vertical"><line x1="8" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="2"/><line x1="16" y1="9" x2="16" y2="23" stroke="currentColor" stroke-width="2"/><line x1="24" y1="9" x2="24" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="8 vertical"><line x1="8" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="23" stroke="currentColor" stroke-width="2"/><line x1="20" y1="9" x2="20" y2="23" stroke="currentColor" stroke-width="2"/><line x1="28" y1="9" x2="28" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="9 vertical"><line x1="8" y1="6" x2="32" y2="6" stroke="currentColor" stroke-width="2"/><line x1="9" y1="9" x2="9" y2="23" stroke="currentColor" stroke-width="2"/><line x1="16" y1="9" x2="16" y2="23" stroke="currentColor" stroke-width="2"/><line x1="24" y1="9" x2="24" y2="23" stroke="currentColor" stroke-width="2"/><line x1="31" y1="9" x2="31" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+              </tr>
+              <tr>
+                <td><strong>Horizontal</strong> (10<sup>1</sup>, 10<sup>3</sup>…)</td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="1 horizontal"><line x1="8" y1="13" x2="32" y2="13" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="2 horizontal"><line x1="8" y1="10" x2="32" y2="10" stroke="currentColor" stroke-width="2"/><line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="3 horizontal"><line x1="8" y1="7" x2="32" y2="7" stroke="currentColor" stroke-width="2"/><line x1="8" y1="13" x2="32" y2="13" stroke="currentColor" stroke-width="2"/><line x1="8" y1="19" x2="32" y2="19" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="4 horizontal"><line x1="8" y1="5" x2="32" y2="5" stroke="currentColor" stroke-width="2"/><line x1="8" y1="10" x2="32" y2="10" stroke="currentColor" stroke-width="2"/><line x1="8" y1="15" x2="32" y2="15" stroke="currentColor" stroke-width="2"/><line x1="8" y1="20" x2="32" y2="20" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="5 horizontal"><line x1="8" y1="3" x2="32" y2="3" stroke="currentColor" stroke-width="2"/><line x1="8" y1="8" x2="32" y2="8" stroke="currentColor" stroke-width="2"/><line x1="8" y1="13" x2="32" y2="13" stroke="currentColor" stroke-width="2"/><line x1="8" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="2"/><line x1="8" y1="23" x2="32" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="6 horizontal"><line x1="20" y1="3" x2="20" y2="14" stroke="currentColor" stroke-width="2"/><line x1="8" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="7 horizontal"><line x1="20" y1="3" x2="20" y2="12" stroke="currentColor" stroke-width="2"/><line x1="8" y1="16" x2="32" y2="16" stroke="currentColor" stroke-width="2"/><line x1="8" y1="21" x2="32" y2="21" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="8 horizontal"><line x1="20" y1="2" x2="20" y2="10" stroke="currentColor" stroke-width="2"/><line x1="8" y1="13" x2="32" y2="13" stroke="currentColor" stroke-width="2"/><line x1="8" y1="18" x2="32" y2="18" stroke="currentColor" stroke-width="2"/><line x1="8" y1="23" x2="32" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+                <td><svg class="rod-glyph" viewBox="0 0 40 26" aria-label="9 horizontal"><line x1="20" y1="1" x2="20" y2="8" stroke="currentColor" stroke-width="2"/><line x1="8" y1="11" x2="32" y2="11" stroke="currentColor" stroke-width="2"/><line x1="8" y1="15" x2="32" y2="15" stroke="currentColor" stroke-width="2"/><line x1="8" y1="19" x2="32" y2="19" stroke="currentColor" stroke-width="2"/><line x1="8" y1="23" x2="32" y2="23" stroke="currentColor" stroke-width="2"/></svg></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>En el tratado <em>Jiuzhang Suanshu</em> se enunciaron además reglas explícitas de signos mediante varillas rojas (positivas) y negras (negativas) para resolver sistemas de ecuaciones lineales por eliminación sobre el tablero.</p>
+      </section>
+
+      <section aria-labelledby="interpolacion">
+        <h2 id="interpolacion">4. Interpolación sobre tablas impresas y diferencias finitas</h2>
+        <p>Entre 1500 y 1950, la mayor parte del cálculo astronómico, náutico y de ingeniería se apoyó en tablas impresas de 5 a 10 cifras. Para evaluar una función tabulada <span class="math"><var>f</var>(<var>x</var>)</span> de paso <span class="math"><var>h</var></span> en un argumento intermedio <span class="math"><var>x</var> + <var>θh</var></span> (<span class="math">0 &lt; <var>θ</var> &lt; 1</span>), se aplicaba interpolación lineal apoyada en la columna de partes proporcionales (<strong>P.P.</strong>):</p>
+        <div class="equation">
+          <var>f</var>(<var>x</var> + <var>θh</var>) ≈ <var>f</var>(<var>x</var>) + <var>θ</var> · Δ<var>f</var>(<var>x</var>),
+          &nbsp;&nbsp;donde&nbsp;&nbsp;
+          Δ<var>f</var>(<var>x</var>) = <var>f</var>(<var>x</var> + <var>h</var>) − <var>f</var>(<var>x</var>)
+        </div>
+        <p>Cuando la curvatura local lo exigía, se calculaban diferencias de orden superior (<span class="math">Δ<sup>2</sup><var>f</var></span>, <span class="math">Δ<sup>3</sup><var>f</var></span>). Las tablas de diferencias cumplían además una función decisiva de control de calidad: una única errata tipográfica en un valor de <span class="math"><var>f</var>(<var>x</var>)</span> se amplifica en las columnas de diferencias con coeficientes binomiales de signos alternados (<span class="math">±1, ∓3, ±3, ∓1</span> en tercera diferencia), delatando de inmediato la línea defectuosa.</p>
+      </section>
+
+      <section aria-labelledby="punto-fijo">
+        <h2 id="punto-fijo">5. Aritmética de punto fijo previa a IEEE-754</h2>
+        <p>Antes de la normalización de la coma flotante (IEEE-754, 1985), los calculadores administraban el orden de magnitud de forma explícita mediante escalas de punto fijo:</p>
+        <ul>
+          <li>Ptolomeo fijó el radio del círculo en 60 partes (<code>60<sup>p</sup></code>), subdividido sexagesimalmente en minutos y segundos.</li>
+          <li>John Napier fijó el seno total en <span class="math">10<sup>7</sup></span> para manipular enteros de siete dígitos sin fracciones decimales.</li>
+          <li>Charles Babbage proyectó la Máquina de Diferencias N.º 2 con registros decimales de 31 cifras y posición fija de coma configurada antes de iniciar la corrida.</li>
+          <li>Martin Kutta (1901) formuló su hoja de integración RK4 con redondeo intermedio fijo a un número acotado de decimales, modelado en este repositorio mediante <code>FixedDecimal</code>.</li>
+        </ul>
+      </section>
+
+      <nav class="page-nav" aria-label="Navegación entre secciones">
+        <a href="../corpus/">← Anterior: IV. Corpus (20)</a>
+        <a href="../computational-media/">Siguiente: VI. Soportes físicos →</a>
+      </nav>
+
+      <footer class="site-footer">
+        <p><strong>Dominio público — CC0 1.0 Universal.</strong> El código propio, los ensayos, las reconstrucciones y este sitio estático se dedican al dominio público bajo <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> (texto legal completo en <a href="https://github.com/lorenhey/de-rerum-computabilium/blob/main/LICENSE"><code>LICENSE</code></a>).</p>
+        <p>Las dependencias externas de Python declaradas en <code>pyproject.toml</code> conservan sus licencias originales.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="../assets/site.js"></script>
+</body>
+</html>

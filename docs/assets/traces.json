@@ -1,0 +1,4514 @@
+{
+  "schema_version": 1,
+  "count": 20,
+  "reconstructions": [
+    {
+      "id": "babylonian-sqrt",
+      "order": 1,
+      "inputs": "S = 2, x₀ = 3/2 (1;30), 2 iteraciones",
+      "historical_result": "577/408 ≈ 1.4142156863 (sexagesimal: 1;24,51,10,35)",
+      "modern_reference": "√2 ≈ 1.4142135624",
+      "residual_error": "2.12e-06 (abs.)",
+      "note": "La tablilla YBC 7289 registra 1;24,51,10 (≈ 1,4142129630), con error absoluto de 6,00e-7 respecto de √2.",
+      "step_count": 7,
+      "total_cost": 8,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "initial_guess",
+          "operands": "2/1 (2.0000000000)",
+          "result": "3/2 (1.5000000000)",
+          "precision": "1;30,0,0,0",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "divide",
+          "operands": "2/1 (2.0000000000), 3/2 (1.5000000000)",
+          "result": "4/3 (1.3333333333)",
+          "precision": "1;20,0,0,0",
+          "annotation": "Historical lookup of reciprocal and multiply",
+          "cost": 2
+        },
+        {
+          "index": 3,
+          "operation": "add",
+          "operands": "3/2 (1.5000000000), 4/3 (1.3333333333)",
+          "result": "17/6 (2.8333333333)",
+          "precision": "2;50,0,0,0",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "halve",
+          "operands": "17/6 (2.8333333333)",
+          "result": "17/12 (1.4166666667)",
+          "precision": "1;25,0,0,0",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "divide",
+          "operands": "2/1 (2.0000000000), 17/12 (1.4166666667)",
+          "result": "24/17 (1.4117647059)",
+          "precision": "1;24,42,21,10",
+          "annotation": "Historical lookup of reciprocal and multiply",
+          "cost": 2
+        },
+        {
+          "index": 6,
+          "operation": "add",
+          "operands": "17/12 (1.4166666667), 24/17 (1.4117647059)",
+          "result": "577/204 (2.8284313725)",
+          "precision": "2;49,42,21,10",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "halve",
+          "operands": "577/204 (2.8284313725)",
+          "result": "577/408 (1.4142156863)",
+          "precision": "1;24,51,10,35",
+          "annotation": "",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "egyptian-multiplication",
+      "order": 2,
+      "inputs": "a = 23, b = 15",
+      "historical_result": "345",
+      "modern_reference": "345",
+      "residual_error": "0 (exacto)",
+      "note": "",
+      "step_count": 11,
+      "total_cost": 9,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_operands",
+          "operands": "23, 15",
+          "result": "left=23, right=15",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "halve_and_double",
+          "operands": "23, 15",
+          "result": "left=23, right=15",
+          "precision": "",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "halve_and_double",
+          "operands": "11, 30",
+          "result": "left=11, right=30",
+          "precision": "",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "halve_and_double",
+          "operands": "5, 60",
+          "result": "left=5, right=60",
+          "precision": "",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "halve_and_double",
+          "operands": "2, 120",
+          "result": "left=2, right=120",
+          "precision": "",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "halve_and_double",
+          "operands": "1, 240",
+          "result": "left=1, right=240",
+          "precision": "",
+          "annotation": "",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "accumulate",
+          "operands": "0, 15",
+          "result": "15",
+          "precision": "",
+          "annotation": "Left is odd (23), add 15 to total",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "accumulate",
+          "operands": "15, 30",
+          "result": "45",
+          "precision": "",
+          "annotation": "Left is odd (11), add 30 to total",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "accumulate",
+          "operands": "45, 60",
+          "result": "105",
+          "precision": "",
+          "annotation": "Left is odd (5), add 60 to total",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "accumulate",
+          "operands": "105, 240",
+          "result": "345",
+          "precision": "",
+          "annotation": "Left is odd (1), add 240 to total",
+          "cost": 1
+        },
+        {
+          "index": 11,
+          "operation": "final_result",
+          "operands": "15, 30, 60, 240",
+          "result": "345",
+          "precision": "",
+          "annotation": "Final sum of selected right column values",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "euclid-gcd",
+      "order": 3,
+      "inputs": "A = 1071, B = 462",
+      "historical_result": "21",
+      "modern_reference": "21",
+      "residual_error": "0 (exacto)",
+      "note": "Antifairesis por sustracción repetida (11 restas frente a 3 divisiones con resto en la variante moderna).",
+      "step_count": 13,
+      "total_cost": 11,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_magnitudes",
+          "operands": "1071, 462",
+          "result": "[1071, 462]",
+          "precision": "",
+          "annotation": "Initial magnitudes",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "subtract",
+          "operands": "1071, 462",
+          "result": "609",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "subtract",
+          "operands": "609, 462",
+          "result": "147",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "subtract",
+          "operands": "462, 147",
+          "result": "315",
+          "precision": "",
+          "annotation": "B is greater. B = B - A",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "subtract",
+          "operands": "315, 147",
+          "result": "168",
+          "precision": "",
+          "annotation": "B is greater. B = B - A",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "subtract",
+          "operands": "168, 147",
+          "result": "21",
+          "precision": "",
+          "annotation": "B is greater. B = B - A",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "subtract",
+          "operands": "147, 21",
+          "result": "126",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "subtract",
+          "operands": "126, 21",
+          "result": "105",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "subtract",
+          "operands": "105, 21",
+          "result": "84",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "subtract",
+          "operands": "84, 21",
+          "result": "63",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 11,
+          "operation": "subtract",
+          "operands": "63, 21",
+          "result": "42",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "subtract",
+          "operands": "42, 21",
+          "result": "21",
+          "precision": "",
+          "annotation": "A is greater. A = A - B",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "measure_found",
+          "operands": "—",
+          "result": "21",
+          "precision": "",
+          "annotation": "Common measure found: 21",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "archimedes-pi",
+      "order": 4,
+      "inputs": "Polígono inscrito: n = 6 → 12 → 24 → 48 → 96 lados",
+      "historical_result": "3 + 1137/8069 ≈ 3.1409096542",
+      "modern_reference": "π ≈ 3.1415926536",
+      "residual_error": "6.83e-04 (cota inferior)",
+      "note": "Arquímedes simplifica esta fracción a la cota inferior 3 + 10/71 ≈ 3,1408450704.",
+      "step_count": 6,
+      "total_cost": 16,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_n_6",
+          "operands": "—",
+          "result": "x=1351/780, y=2/1",
+          "precision": "",
+          "annotation": "Initial 6-gon ratios. x is upper bound for sqrt(3)",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "n_12",
+          "operands": "—",
+          "result": "x=2911/780, y=2411/624",
+          "precision": "",
+          "annotation": "Double to 12-gon. y = sqrt(x^2+1) rounded up for strict bound",
+          "cost": 3
+        },
+        {
+          "index": 3,
+          "operation": "n_24",
+          "operands": "—",
+          "result": "x=1823/240, y=20227/2640",
+          "precision": "",
+          "annotation": "Double to 24-gon. Fractional simplification by dividing by 13.",
+          "cost": 4
+        },
+        {
+          "index": 4,
+          "operation": "n_48",
+          "operands": "—",
+          "result": "x=1007/66, y=6055/396",
+          "precision": "",
+          "annotation": "Double to 48-gon. Simplified by dividing by 40.",
+          "cost": 4
+        },
+        {
+          "index": 5,
+          "operation": "n_96",
+          "operands": "—",
+          "result": "x=12097/396, y=8069/264",
+          "precision": "",
+          "annotation": "Double to 96-gon.",
+          "cost": 3
+        },
+        {
+          "index": 6,
+          "operation": "final_ratio",
+          "operands": "—",
+          "result": "3 + 1137/8069",
+          "precision": "",
+          "annotation": "Final ratio of inscribed 96-gon perimeter to diameter",
+          "cost": 2
+        }
+      ]
+    },
+    {
+      "id": "jiuzhang-cuberoot",
+      "order": 5,
+      "inputs": "N = 1 860 872",
+      "historical_result": "123 (resto 5; 123³ = 1 860 867)",
+      "modern_reference": "∛1 860 872 ≈ 123.00011016",
+      "residual_error": "0 en la parte entera",
+      "note": "",
+      "step_count": 16,
+      "total_cost": 15,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_board",
+          "operands": "1860872",
+          "result": "shi=1860872, shang=0, fangfa=0, lianfa=0, xiafa=1",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "shift_xiafa",
+          "operands": "1000",
+          "result": "1000",
+          "precision": "",
+          "annotation": "Shift left 3 columns",
+          "cost": 0
+        },
+        {
+          "index": 3,
+          "operation": "shift_xiafa",
+          "operands": "1000000",
+          "result": "1000000",
+          "precision": "",
+          "annotation": "Shift left 3 columns",
+          "cost": 0
+        },
+        {
+          "index": 4,
+          "operation": "find_digit",
+          "operands": "1860872, 0, 0, 1000000",
+          "result": "1",
+          "precision": "",
+          "annotation": "Digit found: 1",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "subtract_volume",
+          "operands": "1000000, 1",
+          "result": "860872",
+          "precision": "",
+          "annotation": "shi -= divisor * b",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "update_coefficients",
+          "operands": "1",
+          "result": "fangfa=3000000, lianfa=3000000",
+          "precision": "",
+          "annotation": "",
+          "cost": 3
+        },
+        {
+          "index": 7,
+          "operation": "shift_board",
+          "operands": "—",
+          "result": "fangfa=300000, lianfa=30000, xiafa=1000",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 8,
+          "operation": "find_digit",
+          "operands": "860872, 300000, 30000, 1000",
+          "result": "2",
+          "precision": "",
+          "annotation": "Digit found: 2",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "subtract_volume",
+          "operands": "364000, 2",
+          "result": "132872",
+          "precision": "",
+          "annotation": "shi -= divisor * b",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "update_coefficients",
+          "operands": "2",
+          "result": "fangfa=432000, lianfa=36000",
+          "precision": "",
+          "annotation": "",
+          "cost": 3
+        },
+        {
+          "index": 11,
+          "operation": "shift_board",
+          "operands": "—",
+          "result": "fangfa=43200, lianfa=360, xiafa=1",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 12,
+          "operation": "find_digit",
+          "operands": "132872, 43200, 360, 1",
+          "result": "3",
+          "precision": "",
+          "annotation": "Digit found: 3",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "subtract_volume",
+          "operands": "44289, 3",
+          "result": "5",
+          "precision": "",
+          "annotation": "shi -= divisor * b",
+          "cost": 1
+        },
+        {
+          "index": 14,
+          "operation": "update_coefficients",
+          "operands": "3",
+          "result": "fangfa=45387, lianfa=369",
+          "precision": "",
+          "annotation": "",
+          "cost": 3
+        },
+        {
+          "index": 15,
+          "operation": "shift_board",
+          "operands": "—",
+          "result": "fangfa=4538, lianfa=3, xiafa=0",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 16,
+          "operation": "final_result",
+          "operands": "—",
+          "result": "123",
+          "precision": "",
+          "annotation": "Remainder: 5",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "ptolemy-chords",
+      "order": 6,
+      "inputs": "R = 60 partes; cadena 60°, 36°, 72°, 12° → 0,75° y acotación de Crd(1°)",
+      "historical_result": "Crd(1°) ≈ 1.0471788602 (sexagesimal: 1; 02, 50)",
+      "modern_reference": "120·sin(0,5°) ≈ 1.0471842598",
+      "residual_error": "5.40e-06 (abs.)",
+      "note": "",
+      "step_count": 9,
+      "total_cost": 37,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "geometric_base",
+          "operands": "—",
+          "result": "60",
+          "precision": "",
+          "annotation": "Hexagon Crd(60)",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "decagon_geometry",
+          "operands": "—",
+          "result": "37.08203932",
+          "precision": "37; 04, 55",
+          "annotation": "Crd(36) via Golden Ratio",
+          "cost": 3
+        },
+        {
+          "index": 3,
+          "operation": "pentagon_geometry",
+          "operands": "37.08203932",
+          "result": "70.53423028",
+          "precision": "70; 32, 03",
+          "annotation": "Crd(72) via s5^2 = s6^2 + s10^2",
+          "cost": 4
+        },
+        {
+          "index": 4,
+          "operation": "ptolemy_difference",
+          "operands": "70.53423028, 60",
+          "result": "12.54341559",
+          "precision": "12; 32, 36",
+          "annotation": "Crd(12) = Crd(72 - 60)",
+          "cost": 8
+        },
+        {
+          "index": 5,
+          "operation": "ptolemy_half_angle",
+          "operands": "12.54341559",
+          "result": "6.280314749",
+          "precision": "6; 16, 49",
+          "annotation": "Crd(6)",
+          "cost": 5
+        },
+        {
+          "index": 6,
+          "operation": "ptolemy_half_angle",
+          "operands": "6.280314749",
+          "result": "3.141233797",
+          "precision": "3; 08, 28",
+          "annotation": "Crd(3)",
+          "cost": 5
+        },
+        {
+          "index": 7,
+          "operation": "ptolemy_half_angle",
+          "operands": "3.141233797",
+          "result": "1.570751469",
+          "precision": "1; 34, 15",
+          "annotation": "Crd(1.5)",
+          "cost": 5
+        },
+        {
+          "index": 8,
+          "operation": "ptolemy_half_angle",
+          "operands": "1.570751469",
+          "result": "0.7853925561",
+          "precision": "0; 47, 07",
+          "annotation": "Crd(0.75)",
+          "cost": 5
+        },
+        {
+          "index": 9,
+          "operation": "aristarchus_inequality",
+          "operands": "1.047167646, 1.047190075",
+          "result": "1.04717886",
+          "precision": "1; 02, 50",
+          "annotation": "Crd(1) interpolation",
+          "cost": 2
+        }
+      ]
+    },
+    {
+      "id": "alkhwarizmi-quadratic",
+      "order": 7,
+      "inputs": "x² + 10x = 39 (ejemplo canónico del tratado)",
+      "historical_result": "x = 3",
+      "modern_reference": "x = 3",
+      "residual_error": "0 (exacto)",
+      "note": "",
+      "step_count": 6,
+      "total_cost": 9,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_equation",
+          "operands": "10, 39",
+          "result": "x^2 + 10.0x = 39.0",
+          "precision": "",
+          "annotation": "Roots and squares equal to numbers",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "halve_roots",
+          "operands": "10",
+          "result": "5",
+          "precision": "",
+          "annotation": "Halve the number of roots (p/2)",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "square_half_roots",
+          "operands": "5",
+          "result": "25",
+          "precision": "",
+          "annotation": "Square the halved roots (p/2)^2",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "add_to_numbers",
+          "operands": "25, 39",
+          "result": "64",
+          "precision": "",
+          "annotation": "Add the squared half-roots to the constant q (Completing the geometric square)",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "extract_root",
+          "operands": "64",
+          "result": "8",
+          "precision": "",
+          "annotation": "Take the square root of the completed square",
+          "cost": 5
+        },
+        {
+          "index": 6,
+          "operation": "subtract_half_roots",
+          "operands": "8, 5",
+          "result": "3",
+          "precision": "",
+          "annotation": "Subtract the half-roots to find x",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "merton-mean-speed",
+      "order": 8,
+      "inputs": "v₀ = 0, v_f = 10, t = 5",
+      "historical_result": "s = 25",
+      "modern_reference": "s = 25",
+      "residual_error": "0 (exacto)",
+      "note": "",
+      "step_count": 3,
+      "total_cost": 3,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_kinematics",
+          "operands": "0, 10, 5",
+          "result": "vi=0, vf=10, t=5",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "calculate_mean_velocity",
+          "operands": "0, 10",
+          "result": "5",
+          "precision": "",
+          "annotation": "v_mean = (vi + vf) / 2",
+          "cost": 2
+        },
+        {
+          "index": 3,
+          "operation": "calculate_distance",
+          "operands": "5, 5",
+          "result": "25",
+          "precision": "",
+          "annotation": "distance = v_mean * t (Area of Oresme's rectangle)",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "madhava-sine",
+      "order": 9,
+      "inputs": "arco s = 1800' (≈ 30°), R = 3437,75', 5 términos",
+      "historical_result": "R·sin(s/R) ≈ 1718.8735357825",
+      "modern_reference": "3437,75·sin(1800/3437,75) ≈ 1718.8735357127",
+      "residual_error": "6.97e-08 (abs.)",
+      "note": "",
+      "step_count": 7,
+      "total_cost": 17,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_geometry",
+          "operands": "1800, 3437.75",
+          "result": "arc=1800, R=3437.75",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "term_1",
+          "operands": "1800",
+          "result": "1800",
+          "precision": "",
+          "annotation": "First term is simply the arc",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "term_2",
+          "operands": "3240000, 11818125.06, 6",
+          "result": "-82.24654883",
+          "precision": "",
+          "annotation": "Accumulate term 2 via Horner-like iteration",
+          "cost": 4
+        },
+        {
+          "index": 4,
+          "operation": "term_3",
+          "operands": "3240000, 11818125.06, 20",
+          "result": "1.127415799",
+          "precision": "",
+          "annotation": "Accumulate term 3 via Horner-like iteration",
+          "cost": 4
+        },
+        {
+          "index": 5,
+          "operation": "term_4",
+          "operands": "3240000, 11818125.06, 42",
+          "result": "-0.007359210997",
+          "precision": "",
+          "annotation": "Accumulate term 4 via Horner-like iteration",
+          "cost": 4
+        },
+        {
+          "index": 6,
+          "operation": "term_5",
+          "operands": "3240000, 11818125.06, 72",
+          "result": "2.802174568e-05",
+          "precision": "",
+          "annotation": "Accumulate term 5 via Horner-like iteration",
+          "cost": 4
+        },
+        {
+          "index": 7,
+          "operation": "final_sine",
+          "operands": "—",
+          "result": "1718.873536",
+          "precision": "",
+          "annotation": "Final calculated R * Sine",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "suanpan-addition",
+      "order": 10,
+      "inputs": "274 + 189 (configuración 2:5)",
+      "historical_result": "463",
+      "modern_reference": "463",
+      "residual_error": "0 (exacto)",
+      "note": "",
+      "step_count": 15,
+      "total_cost": 9,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init",
+          "operands": "274, 189",
+          "result": "a=274, b=189",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "set_initial_state",
+          "operands": "274",
+          "result": "[0, 2, 7, 4]",
+          "precision": "",
+          "annotation": "Set number 'a' on the abacus",
+          "cost": 0
+        },
+        {
+          "index": 3,
+          "operation": "processing_col_0",
+          "operands": "—",
+          "result": "9",
+          "precision": "",
+          "annotation": "Adding 9 to column 10^0",
+          "cost": 0
+        },
+        {
+          "index": 4,
+          "operation": "move_earth_beads_col_0",
+          "operands": "4, 4",
+          "result": "8",
+          "precision": "",
+          "annotation": "Move 4 earth beads up",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "carry_earth_to_heaven_col_0",
+          "operands": "—",
+          "result": "earth=3, heaven=1",
+          "precision": "",
+          "annotation": "Earth beads full, clear 5 earth, move 1 heaven bead down",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "move_heaven_beads_col_0",
+          "operands": "—",
+          "result": "2",
+          "precision": "",
+          "annotation": "Move 1 heaven beads down",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "carry_heaven_col_0",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Heaven beads full (10), clear heaven, carry 1 to next column",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "processing_col_1",
+          "operands": "—",
+          "result": "9",
+          "precision": "",
+          "annotation": "Adding 9 to column 10^1",
+          "cost": 0
+        },
+        {
+          "index": 9,
+          "operation": "move_earth_beads_col_1",
+          "operands": "7, 4",
+          "result": "6",
+          "precision": "",
+          "annotation": "Move 4 earth beads up",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "carry_earth_to_heaven_col_1",
+          "operands": "—",
+          "result": "earth=1, heaven=2",
+          "precision": "",
+          "annotation": "Earth beads full, clear 5 earth, move 1 heaven bead down",
+          "cost": 1
+        },
+        {
+          "index": 11,
+          "operation": "move_heaven_beads_col_1",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Move 1 heaven beads down",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "carry_heaven_col_1",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Heaven beads full (10), clear heaven, carry 1 to next column",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "processing_col_2",
+          "operands": "—",
+          "result": "2",
+          "precision": "",
+          "annotation": "Adding 2 to column 10^2",
+          "cost": 0
+        },
+        {
+          "index": 14,
+          "operation": "move_earth_beads_col_2",
+          "operands": "2, 2",
+          "result": "4",
+          "precision": "",
+          "annotation": "Move 2 earth beads up",
+          "cost": 1
+        },
+        {
+          "index": 15,
+          "operation": "read_result",
+          "operands": "—",
+          "result": "463",
+          "precision": "",
+          "annotation": "Read final bead positions",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "prosthaphaeresis",
+      "order": 11,
+      "inputs": "X = 314,15, Y = 271,82 (tabla de cosenos, R = 10⁷, paso 1')",
+      "historical_result": "85393.200000",
+      "modern_reference": "85392.253000",
+      "residual_error": "0.9470 (1.11e-05 rel.)",
+      "note": "El error residual proviene de la granularidad de 1 minuto de arco de la tabla trigonométrica sin interpolación.",
+      "step_count": 7,
+      "total_cost": 8,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "scale",
+          "operands": "314.15, 271.82",
+          "result": "[3141500, 2718200]",
+          "precision": "",
+          "annotation": "Scale inputs to table range",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "reverse_lookup",
+          "operands": "3141500",
+          "result": "4301",
+          "precision": "",
+          "annotation": "Find angle for scaled value",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "reverse_lookup",
+          "operands": "2718200",
+          "result": "4454",
+          "precision": "",
+          "annotation": "Find angle for scaled value",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "angle_arithmetic",
+          "operands": "4301, 4454",
+          "result": "[8755, 153]",
+          "precision": "",
+          "annotation": "Sum and difference of angles",
+          "cost": 2
+        },
+        {
+          "index": 5,
+          "operation": "forward_lookup",
+          "operands": "8755, 153",
+          "result": "[-8282234, 9990098]",
+          "precision": "",
+          "annotation": "Lookup cosines of S and D",
+          "cost": 2
+        },
+        {
+          "index": 6,
+          "operation": "prosthesis",
+          "operands": "-8282234, 9990098",
+          "result": "853932",
+          "precision": "",
+          "annotation": "Add and halve (the multiplication core)",
+          "cost": 2
+        },
+        {
+          "index": 7,
+          "operation": "descale",
+          "operands": "853932",
+          "result": "85393.2",
+          "precision": "",
+          "annotation": "Adjust decimal point for final result",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "napier-logarithm",
+      "order": 12,
+      "inputs": "Primera Tabla de la Constructio: R = 10⁷, razón 1 − 10⁻⁷, 100 pasos",
+      "historical_result": "x₁₀₀ = 9999900.000495",
+      "modern_reference": "10⁷·(1 − 10⁻⁷)¹⁰⁰ = 9999900.000495",
+      "residual_error": "5.40e-08 (abs.)",
+      "note": "",
+      "step_count": 101,
+      "total_cost": 100,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_first_table",
+          "operands": "10000000",
+          "result": "10000000",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "subtract_proportion",
+          "operands": "10000000, 10000000",
+          "result": "9999999",
+          "precision": "",
+          "annotation": "First table row 1",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "subtract_proportion",
+          "operands": "9999999, 10000000",
+          "result": "9999998",
+          "precision": "",
+          "annotation": "First table row 2",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "subtract_proportion",
+          "operands": "9999998, 10000000",
+          "result": "9999997",
+          "precision": "",
+          "annotation": "First table row 3",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "subtract_proportion",
+          "operands": "9999997, 10000000",
+          "result": "9999996",
+          "precision": "",
+          "annotation": "First table row 4",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "subtract_proportion",
+          "operands": "9999996, 10000000",
+          "result": "9999995",
+          "precision": "",
+          "annotation": "First table row 5",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "subtract_proportion",
+          "operands": "9999995, 10000000",
+          "result": "9999994",
+          "precision": "",
+          "annotation": "First table row 6",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "subtract_proportion",
+          "operands": "9999994, 10000000",
+          "result": "9999993",
+          "precision": "",
+          "annotation": "First table row 7",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "subtract_proportion",
+          "operands": "9999993, 10000000",
+          "result": "9999992",
+          "precision": "",
+          "annotation": "First table row 8",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "subtract_proportion",
+          "operands": "9999992, 10000000",
+          "result": "9999991",
+          "precision": "",
+          "annotation": "First table row 9",
+          "cost": 1
+        },
+        {
+          "index": 11,
+          "operation": "subtract_proportion",
+          "operands": "9999991, 10000000",
+          "result": "9999990",
+          "precision": "",
+          "annotation": "First table row 10",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "subtract_proportion",
+          "operands": "9999990, 10000000",
+          "result": "9999989",
+          "precision": "",
+          "annotation": "First table row 11",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "subtract_proportion",
+          "operands": "9999989, 10000000",
+          "result": "9999988",
+          "precision": "",
+          "annotation": "First table row 12",
+          "cost": 1
+        },
+        {
+          "index": 14,
+          "operation": "subtract_proportion",
+          "operands": "9999988, 10000000",
+          "result": "9999987",
+          "precision": "",
+          "annotation": "First table row 13",
+          "cost": 1
+        },
+        {
+          "index": 15,
+          "operation": "subtract_proportion",
+          "operands": "9999987, 10000000",
+          "result": "9999986",
+          "precision": "",
+          "annotation": "First table row 14",
+          "cost": 1
+        },
+        {
+          "index": 16,
+          "operation": "subtract_proportion",
+          "operands": "9999986, 10000000",
+          "result": "9999985",
+          "precision": "",
+          "annotation": "First table row 15",
+          "cost": 1
+        },
+        {
+          "index": 17,
+          "operation": "subtract_proportion",
+          "operands": "9999985, 10000000",
+          "result": "9999984",
+          "precision": "",
+          "annotation": "First table row 16",
+          "cost": 1
+        },
+        {
+          "index": 18,
+          "operation": "subtract_proportion",
+          "operands": "9999984, 10000000",
+          "result": "9999983",
+          "precision": "",
+          "annotation": "First table row 17",
+          "cost": 1
+        },
+        {
+          "index": 19,
+          "operation": "subtract_proportion",
+          "operands": "9999983, 10000000",
+          "result": "9999982",
+          "precision": "",
+          "annotation": "First table row 18",
+          "cost": 1
+        },
+        {
+          "index": 20,
+          "operation": "subtract_proportion",
+          "operands": "9999982, 10000000",
+          "result": "9999981",
+          "precision": "",
+          "annotation": "First table row 19",
+          "cost": 1
+        },
+        {
+          "index": 21,
+          "operation": "subtract_proportion",
+          "operands": "9999981, 10000000",
+          "result": "9999980",
+          "precision": "",
+          "annotation": "First table row 20",
+          "cost": 1
+        },
+        {
+          "index": 22,
+          "operation": "subtract_proportion",
+          "operands": "9999980, 10000000",
+          "result": "9999979",
+          "precision": "",
+          "annotation": "First table row 21",
+          "cost": 1
+        },
+        {
+          "index": 23,
+          "operation": "subtract_proportion",
+          "operands": "9999979, 10000000",
+          "result": "9999978",
+          "precision": "",
+          "annotation": "First table row 22",
+          "cost": 1
+        },
+        {
+          "index": 24,
+          "operation": "subtract_proportion",
+          "operands": "9999978, 10000000",
+          "result": "9999977",
+          "precision": "",
+          "annotation": "First table row 23",
+          "cost": 1
+        },
+        {
+          "index": 25,
+          "operation": "subtract_proportion",
+          "operands": "9999977, 10000000",
+          "result": "9999976",
+          "precision": "",
+          "annotation": "First table row 24",
+          "cost": 1
+        },
+        {
+          "index": 26,
+          "operation": "subtract_proportion",
+          "operands": "9999976, 10000000",
+          "result": "9999975",
+          "precision": "",
+          "annotation": "First table row 25",
+          "cost": 1
+        },
+        {
+          "index": 27,
+          "operation": "subtract_proportion",
+          "operands": "9999975, 10000000",
+          "result": "9999974",
+          "precision": "",
+          "annotation": "First table row 26",
+          "cost": 1
+        },
+        {
+          "index": 28,
+          "operation": "subtract_proportion",
+          "operands": "9999974, 10000000",
+          "result": "9999973",
+          "precision": "",
+          "annotation": "First table row 27",
+          "cost": 1
+        },
+        {
+          "index": 29,
+          "operation": "subtract_proportion",
+          "operands": "9999973, 10000000",
+          "result": "9999972",
+          "precision": "",
+          "annotation": "First table row 28",
+          "cost": 1
+        },
+        {
+          "index": 30,
+          "operation": "subtract_proportion",
+          "operands": "9999972, 10000000",
+          "result": "9999971",
+          "precision": "",
+          "annotation": "First table row 29",
+          "cost": 1
+        },
+        {
+          "index": 31,
+          "operation": "subtract_proportion",
+          "operands": "9999971, 10000000",
+          "result": "9999970",
+          "precision": "",
+          "annotation": "First table row 30",
+          "cost": 1
+        },
+        {
+          "index": 32,
+          "operation": "subtract_proportion",
+          "operands": "9999970, 10000000",
+          "result": "9999969",
+          "precision": "",
+          "annotation": "First table row 31",
+          "cost": 1
+        },
+        {
+          "index": 33,
+          "operation": "subtract_proportion",
+          "operands": "9999969, 10000000",
+          "result": "9999968",
+          "precision": "",
+          "annotation": "First table row 32",
+          "cost": 1
+        },
+        {
+          "index": 34,
+          "operation": "subtract_proportion",
+          "operands": "9999968, 10000000",
+          "result": "9999967",
+          "precision": "",
+          "annotation": "First table row 33",
+          "cost": 1
+        },
+        {
+          "index": 35,
+          "operation": "subtract_proportion",
+          "operands": "9999967, 10000000",
+          "result": "9999966",
+          "precision": "",
+          "annotation": "First table row 34",
+          "cost": 1
+        },
+        {
+          "index": 36,
+          "operation": "subtract_proportion",
+          "operands": "9999966, 10000000",
+          "result": "9999965",
+          "precision": "",
+          "annotation": "First table row 35",
+          "cost": 1
+        },
+        {
+          "index": 37,
+          "operation": "subtract_proportion",
+          "operands": "9999965, 10000000",
+          "result": "9999964",
+          "precision": "",
+          "annotation": "First table row 36",
+          "cost": 1
+        },
+        {
+          "index": 38,
+          "operation": "subtract_proportion",
+          "operands": "9999964, 10000000",
+          "result": "9999963",
+          "precision": "",
+          "annotation": "First table row 37",
+          "cost": 1
+        },
+        {
+          "index": 39,
+          "operation": "subtract_proportion",
+          "operands": "9999963, 10000000",
+          "result": "9999962",
+          "precision": "",
+          "annotation": "First table row 38",
+          "cost": 1
+        },
+        {
+          "index": 40,
+          "operation": "subtract_proportion",
+          "operands": "9999962, 10000000",
+          "result": "9999961",
+          "precision": "",
+          "annotation": "First table row 39",
+          "cost": 1
+        },
+        {
+          "index": 41,
+          "operation": "subtract_proportion",
+          "operands": "9999961, 10000000",
+          "result": "9999960",
+          "precision": "",
+          "annotation": "First table row 40",
+          "cost": 1
+        },
+        {
+          "index": 42,
+          "operation": "subtract_proportion",
+          "operands": "9999960, 10000000",
+          "result": "9999959",
+          "precision": "",
+          "annotation": "First table row 41",
+          "cost": 1
+        },
+        {
+          "index": 43,
+          "operation": "subtract_proportion",
+          "operands": "9999959, 10000000",
+          "result": "9999958",
+          "precision": "",
+          "annotation": "First table row 42",
+          "cost": 1
+        },
+        {
+          "index": 44,
+          "operation": "subtract_proportion",
+          "operands": "9999958, 10000000",
+          "result": "9999957",
+          "precision": "",
+          "annotation": "First table row 43",
+          "cost": 1
+        },
+        {
+          "index": 45,
+          "operation": "subtract_proportion",
+          "operands": "9999957, 10000000",
+          "result": "9999956",
+          "precision": "",
+          "annotation": "First table row 44",
+          "cost": 1
+        },
+        {
+          "index": 46,
+          "operation": "subtract_proportion",
+          "operands": "9999956, 10000000",
+          "result": "9999955",
+          "precision": "",
+          "annotation": "First table row 45",
+          "cost": 1
+        },
+        {
+          "index": 47,
+          "operation": "subtract_proportion",
+          "operands": "9999955, 10000000",
+          "result": "9999954",
+          "precision": "",
+          "annotation": "First table row 46",
+          "cost": 1
+        },
+        {
+          "index": 48,
+          "operation": "subtract_proportion",
+          "operands": "9999954, 10000000",
+          "result": "9999953",
+          "precision": "",
+          "annotation": "First table row 47",
+          "cost": 1
+        },
+        {
+          "index": 49,
+          "operation": "subtract_proportion",
+          "operands": "9999953, 10000000",
+          "result": "9999952",
+          "precision": "",
+          "annotation": "First table row 48",
+          "cost": 1
+        },
+        {
+          "index": 50,
+          "operation": "subtract_proportion",
+          "operands": "9999952, 10000000",
+          "result": "9999951",
+          "precision": "",
+          "annotation": "First table row 49",
+          "cost": 1
+        },
+        {
+          "index": 51,
+          "operation": "subtract_proportion",
+          "operands": "9999951, 10000000",
+          "result": "9999950",
+          "precision": "",
+          "annotation": "First table row 50",
+          "cost": 1
+        },
+        {
+          "index": 52,
+          "operation": "subtract_proportion",
+          "operands": "9999950, 10000000",
+          "result": "9999949",
+          "precision": "",
+          "annotation": "First table row 51",
+          "cost": 1
+        },
+        {
+          "index": 53,
+          "operation": "subtract_proportion",
+          "operands": "9999949, 10000000",
+          "result": "9999948",
+          "precision": "",
+          "annotation": "First table row 52",
+          "cost": 1
+        },
+        {
+          "index": 54,
+          "operation": "subtract_proportion",
+          "operands": "9999948, 10000000",
+          "result": "9999947",
+          "precision": "",
+          "annotation": "First table row 53",
+          "cost": 1
+        },
+        {
+          "index": 55,
+          "operation": "subtract_proportion",
+          "operands": "9999947, 10000000",
+          "result": "9999946",
+          "precision": "",
+          "annotation": "First table row 54",
+          "cost": 1
+        },
+        {
+          "index": 56,
+          "operation": "subtract_proportion",
+          "operands": "9999946, 10000000",
+          "result": "9999945",
+          "precision": "",
+          "annotation": "First table row 55",
+          "cost": 1
+        },
+        {
+          "index": 57,
+          "operation": "subtract_proportion",
+          "operands": "9999945, 10000000",
+          "result": "9999944",
+          "precision": "",
+          "annotation": "First table row 56",
+          "cost": 1
+        },
+        {
+          "index": 58,
+          "operation": "subtract_proportion",
+          "operands": "9999944, 10000000",
+          "result": "9999943",
+          "precision": "",
+          "annotation": "First table row 57",
+          "cost": 1
+        },
+        {
+          "index": 59,
+          "operation": "subtract_proportion",
+          "operands": "9999943, 10000000",
+          "result": "9999942",
+          "precision": "",
+          "annotation": "First table row 58",
+          "cost": 1
+        },
+        {
+          "index": 60,
+          "operation": "subtract_proportion",
+          "operands": "9999942, 10000000",
+          "result": "9999941",
+          "precision": "",
+          "annotation": "First table row 59",
+          "cost": 1
+        },
+        {
+          "index": 61,
+          "operation": "subtract_proportion",
+          "operands": "9999941, 10000000",
+          "result": "9999940",
+          "precision": "",
+          "annotation": "First table row 60",
+          "cost": 1
+        },
+        {
+          "index": 62,
+          "operation": "subtract_proportion",
+          "operands": "9999940, 10000000",
+          "result": "9999939",
+          "precision": "",
+          "annotation": "First table row 61",
+          "cost": 1
+        },
+        {
+          "index": 63,
+          "operation": "subtract_proportion",
+          "operands": "9999939, 10000000",
+          "result": "9999938",
+          "precision": "",
+          "annotation": "First table row 62",
+          "cost": 1
+        },
+        {
+          "index": 64,
+          "operation": "subtract_proportion",
+          "operands": "9999938, 10000000",
+          "result": "9999937",
+          "precision": "",
+          "annotation": "First table row 63",
+          "cost": 1
+        },
+        {
+          "index": 65,
+          "operation": "subtract_proportion",
+          "operands": "9999937, 10000000",
+          "result": "9999936",
+          "precision": "",
+          "annotation": "First table row 64",
+          "cost": 1
+        },
+        {
+          "index": 66,
+          "operation": "subtract_proportion",
+          "operands": "9999936, 10000000",
+          "result": "9999935",
+          "precision": "",
+          "annotation": "First table row 65",
+          "cost": 1
+        },
+        {
+          "index": 67,
+          "operation": "subtract_proportion",
+          "operands": "9999935, 10000000",
+          "result": "9999934",
+          "precision": "",
+          "annotation": "First table row 66",
+          "cost": 1
+        },
+        {
+          "index": 68,
+          "operation": "subtract_proportion",
+          "operands": "9999934, 10000000",
+          "result": "9999933",
+          "precision": "",
+          "annotation": "First table row 67",
+          "cost": 1
+        },
+        {
+          "index": 69,
+          "operation": "subtract_proportion",
+          "operands": "9999933, 10000000",
+          "result": "9999932",
+          "precision": "",
+          "annotation": "First table row 68",
+          "cost": 1
+        },
+        {
+          "index": 70,
+          "operation": "subtract_proportion",
+          "operands": "9999932, 10000000",
+          "result": "9999931",
+          "precision": "",
+          "annotation": "First table row 69",
+          "cost": 1
+        },
+        {
+          "index": 71,
+          "operation": "subtract_proportion",
+          "operands": "9999931, 10000000",
+          "result": "9999930",
+          "precision": "",
+          "annotation": "First table row 70",
+          "cost": 1
+        },
+        {
+          "index": 72,
+          "operation": "subtract_proportion",
+          "operands": "9999930, 10000000",
+          "result": "9999929",
+          "precision": "",
+          "annotation": "First table row 71",
+          "cost": 1
+        },
+        {
+          "index": 73,
+          "operation": "subtract_proportion",
+          "operands": "9999929, 10000000",
+          "result": "9999928",
+          "precision": "",
+          "annotation": "First table row 72",
+          "cost": 1
+        },
+        {
+          "index": 74,
+          "operation": "subtract_proportion",
+          "operands": "9999928, 10000000",
+          "result": "9999927",
+          "precision": "",
+          "annotation": "First table row 73",
+          "cost": 1
+        },
+        {
+          "index": 75,
+          "operation": "subtract_proportion",
+          "operands": "9999927, 10000000",
+          "result": "9999926",
+          "precision": "",
+          "annotation": "First table row 74",
+          "cost": 1
+        },
+        {
+          "index": 76,
+          "operation": "subtract_proportion",
+          "operands": "9999926, 10000000",
+          "result": "9999925",
+          "precision": "",
+          "annotation": "First table row 75",
+          "cost": 1
+        },
+        {
+          "index": 77,
+          "operation": "subtract_proportion",
+          "operands": "9999925, 10000000",
+          "result": "9999924",
+          "precision": "",
+          "annotation": "First table row 76",
+          "cost": 1
+        },
+        {
+          "index": 78,
+          "operation": "subtract_proportion",
+          "operands": "9999924, 10000000",
+          "result": "9999923",
+          "precision": "",
+          "annotation": "First table row 77",
+          "cost": 1
+        },
+        {
+          "index": 79,
+          "operation": "subtract_proportion",
+          "operands": "9999923, 10000000",
+          "result": "9999922",
+          "precision": "",
+          "annotation": "First table row 78",
+          "cost": 1
+        },
+        {
+          "index": 80,
+          "operation": "subtract_proportion",
+          "operands": "9999922, 10000000",
+          "result": "9999921",
+          "precision": "",
+          "annotation": "First table row 79",
+          "cost": 1
+        },
+        {
+          "index": 81,
+          "operation": "subtract_proportion",
+          "operands": "9999921, 10000000",
+          "result": "9999920",
+          "precision": "",
+          "annotation": "First table row 80",
+          "cost": 1
+        },
+        {
+          "index": 82,
+          "operation": "subtract_proportion",
+          "operands": "9999920, 10000000",
+          "result": "9999919",
+          "precision": "",
+          "annotation": "First table row 81",
+          "cost": 1
+        },
+        {
+          "index": 83,
+          "operation": "subtract_proportion",
+          "operands": "9999919, 10000000",
+          "result": "9999918",
+          "precision": "",
+          "annotation": "First table row 82",
+          "cost": 1
+        },
+        {
+          "index": 84,
+          "operation": "subtract_proportion",
+          "operands": "9999918, 10000000",
+          "result": "9999917",
+          "precision": "",
+          "annotation": "First table row 83",
+          "cost": 1
+        },
+        {
+          "index": 85,
+          "operation": "subtract_proportion",
+          "operands": "9999917, 10000000",
+          "result": "9999916",
+          "precision": "",
+          "annotation": "First table row 84",
+          "cost": 1
+        },
+        {
+          "index": 86,
+          "operation": "subtract_proportion",
+          "operands": "9999916, 10000000",
+          "result": "9999915",
+          "precision": "",
+          "annotation": "First table row 85",
+          "cost": 1
+        },
+        {
+          "index": 87,
+          "operation": "subtract_proportion",
+          "operands": "9999915, 10000000",
+          "result": "9999914",
+          "precision": "",
+          "annotation": "First table row 86",
+          "cost": 1
+        },
+        {
+          "index": 88,
+          "operation": "subtract_proportion",
+          "operands": "9999914, 10000000",
+          "result": "9999913",
+          "precision": "",
+          "annotation": "First table row 87",
+          "cost": 1
+        },
+        {
+          "index": 89,
+          "operation": "subtract_proportion",
+          "operands": "9999913, 10000000",
+          "result": "9999912",
+          "precision": "",
+          "annotation": "First table row 88",
+          "cost": 1
+        },
+        {
+          "index": 90,
+          "operation": "subtract_proportion",
+          "operands": "9999912, 10000000",
+          "result": "9999911",
+          "precision": "",
+          "annotation": "First table row 89",
+          "cost": 1
+        },
+        {
+          "index": 91,
+          "operation": "subtract_proportion",
+          "operands": "9999911, 10000000",
+          "result": "9999910",
+          "precision": "",
+          "annotation": "First table row 90",
+          "cost": 1
+        },
+        {
+          "index": 92,
+          "operation": "subtract_proportion",
+          "operands": "9999910, 10000000",
+          "result": "9999909",
+          "precision": "",
+          "annotation": "First table row 91",
+          "cost": 1
+        },
+        {
+          "index": 93,
+          "operation": "subtract_proportion",
+          "operands": "9999909, 10000000",
+          "result": "9999908",
+          "precision": "",
+          "annotation": "First table row 92",
+          "cost": 1
+        },
+        {
+          "index": 94,
+          "operation": "subtract_proportion",
+          "operands": "9999908, 10000000",
+          "result": "9999907",
+          "precision": "",
+          "annotation": "First table row 93",
+          "cost": 1
+        },
+        {
+          "index": 95,
+          "operation": "subtract_proportion",
+          "operands": "9999907, 10000000",
+          "result": "9999906",
+          "precision": "",
+          "annotation": "First table row 94",
+          "cost": 1
+        },
+        {
+          "index": 96,
+          "operation": "subtract_proportion",
+          "operands": "9999906, 10000000",
+          "result": "9999905",
+          "precision": "",
+          "annotation": "First table row 95",
+          "cost": 1
+        },
+        {
+          "index": 97,
+          "operation": "subtract_proportion",
+          "operands": "9999905, 10000000",
+          "result": "9999904",
+          "precision": "",
+          "annotation": "First table row 96",
+          "cost": 1
+        },
+        {
+          "index": 98,
+          "operation": "subtract_proportion",
+          "operands": "9999904, 10000000",
+          "result": "9999903",
+          "precision": "",
+          "annotation": "First table row 97",
+          "cost": 1
+        },
+        {
+          "index": 99,
+          "operation": "subtract_proportion",
+          "operands": "9999903, 10000000",
+          "result": "9999902",
+          "precision": "",
+          "annotation": "First table row 98",
+          "cost": 1
+        },
+        {
+          "index": 100,
+          "operation": "subtract_proportion",
+          "operands": "9999902, 10000000",
+          "result": "9999901",
+          "precision": "",
+          "annotation": "First table row 99",
+          "cost": 1
+        },
+        {
+          "index": 101,
+          "operation": "subtract_proportion",
+          "operands": "9999901, 10000000",
+          "result": "9999900",
+          "precision": "",
+          "annotation": "First table row 100",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "briggs-logarithm",
+      "order": 13,
+      "inputs": "x = 2,0, 54 extracciones sucesivas de raíz cuadrada (en float64)",
+      "historical_result": "0.0000000000 (colapso de precisión IEEE-754)",
+      "modern_reference": "log₁₀(2) ≈ 0.3010299957",
+      "residual_error": "0.301030 (subdesbordamiento float64)",
+      "note": "En aritmética float64 de 53 bits, 2^(1/2⁵⁴) − 1 ≈ 3,85×10⁻¹⁷ cae por debajo de ε ≈ 2,22×10⁻¹⁶ y se redondea a 1,0 antes de restar 1. Este fenómeno ilustra por qué Briggs calculó a mano con 32 cifras decimales.",
+      "step_count": 58,
+      "total_cost": 542,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init",
+          "operands": "2",
+          "result": "2",
+          "precision": "",
+          "annotation": "Calculate log10(x)",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.414213562",
+          "precision": "",
+          "annotation": "Square root extraction 1",
+          "cost": 10
+        },
+        {
+          "index": 3,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.189207115",
+          "precision": "",
+          "annotation": "Square root extraction 2",
+          "cost": 10
+        },
+        {
+          "index": 4,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.090507733",
+          "precision": "",
+          "annotation": "Square root extraction 3",
+          "cost": 10
+        },
+        {
+          "index": 5,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.044273782",
+          "precision": "",
+          "annotation": "Square root extraction 4",
+          "cost": 10
+        },
+        {
+          "index": 6,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.021897149",
+          "precision": "",
+          "annotation": "Square root extraction 5",
+          "cost": 10
+        },
+        {
+          "index": 7,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.010889286",
+          "precision": "",
+          "annotation": "Square root extraction 6",
+          "cost": 10
+        },
+        {
+          "index": 8,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.005429901",
+          "precision": "",
+          "annotation": "Square root extraction 7",
+          "cost": 10
+        },
+        {
+          "index": 9,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.002711275",
+          "precision": "",
+          "annotation": "Square root extraction 8",
+          "cost": 10
+        },
+        {
+          "index": 10,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.00135472",
+          "precision": "",
+          "annotation": "Square root extraction 9",
+          "cost": 10
+        },
+        {
+          "index": 11,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000677131",
+          "precision": "",
+          "annotation": "Square root extraction 10",
+          "cost": 10
+        },
+        {
+          "index": 12,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000338508",
+          "precision": "",
+          "annotation": "Square root extraction 11",
+          "cost": 10
+        },
+        {
+          "index": 13,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.00016924",
+          "precision": "",
+          "annotation": "Square root extraction 12",
+          "cost": 10
+        },
+        {
+          "index": 14,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000084616",
+          "precision": "",
+          "annotation": "Square root extraction 13",
+          "cost": 10
+        },
+        {
+          "index": 15,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000042307",
+          "precision": "",
+          "annotation": "Square root extraction 14",
+          "cost": 10
+        },
+        {
+          "index": 16,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000021153",
+          "precision": "",
+          "annotation": "Square root extraction 15",
+          "cost": 10
+        },
+        {
+          "index": 17,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000010577",
+          "precision": "",
+          "annotation": "Square root extraction 16",
+          "cost": 10
+        },
+        {
+          "index": 18,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000005288",
+          "precision": "",
+          "annotation": "Square root extraction 17",
+          "cost": 10
+        },
+        {
+          "index": 19,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000002644",
+          "precision": "",
+          "annotation": "Square root extraction 18",
+          "cost": 10
+        },
+        {
+          "index": 20,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000001322",
+          "precision": "",
+          "annotation": "Square root extraction 19",
+          "cost": 10
+        },
+        {
+          "index": 21,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000661",
+          "precision": "",
+          "annotation": "Square root extraction 20",
+          "cost": 10
+        },
+        {
+          "index": 22,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000331",
+          "precision": "",
+          "annotation": "Square root extraction 21",
+          "cost": 10
+        },
+        {
+          "index": 23,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000165",
+          "precision": "",
+          "annotation": "Square root extraction 22",
+          "cost": 10
+        },
+        {
+          "index": 24,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000083",
+          "precision": "",
+          "annotation": "Square root extraction 23",
+          "cost": 10
+        },
+        {
+          "index": 25,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000041",
+          "precision": "",
+          "annotation": "Square root extraction 24",
+          "cost": 10
+        },
+        {
+          "index": 26,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000021",
+          "precision": "",
+          "annotation": "Square root extraction 25",
+          "cost": 10
+        },
+        {
+          "index": 27,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.00000001",
+          "precision": "",
+          "annotation": "Square root extraction 26",
+          "cost": 10
+        },
+        {
+          "index": 28,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000005",
+          "precision": "",
+          "annotation": "Square root extraction 27",
+          "cost": 10
+        },
+        {
+          "index": 29,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000003",
+          "precision": "",
+          "annotation": "Square root extraction 28",
+          "cost": 10
+        },
+        {
+          "index": 30,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000001",
+          "precision": "",
+          "annotation": "Square root extraction 29",
+          "cost": 10
+        },
+        {
+          "index": 31,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1.000000001",
+          "precision": "",
+          "annotation": "Square root extraction 30",
+          "cost": 10
+        },
+        {
+          "index": 32,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 31",
+          "cost": 10
+        },
+        {
+          "index": 33,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 32",
+          "cost": 10
+        },
+        {
+          "index": 34,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 33",
+          "cost": 10
+        },
+        {
+          "index": 35,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 34",
+          "cost": 10
+        },
+        {
+          "index": 36,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 35",
+          "cost": 10
+        },
+        {
+          "index": 37,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 36",
+          "cost": 10
+        },
+        {
+          "index": 38,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 37",
+          "cost": 10
+        },
+        {
+          "index": 39,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 38",
+          "cost": 10
+        },
+        {
+          "index": 40,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 39",
+          "cost": 10
+        },
+        {
+          "index": 41,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 40",
+          "cost": 10
+        },
+        {
+          "index": 42,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 41",
+          "cost": 10
+        },
+        {
+          "index": 43,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 42",
+          "cost": 10
+        },
+        {
+          "index": 44,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 43",
+          "cost": 10
+        },
+        {
+          "index": 45,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 44",
+          "cost": 10
+        },
+        {
+          "index": 46,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 45",
+          "cost": 10
+        },
+        {
+          "index": 47,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 46",
+          "cost": 10
+        },
+        {
+          "index": 48,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 47",
+          "cost": 10
+        },
+        {
+          "index": 49,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 48",
+          "cost": 10
+        },
+        {
+          "index": 50,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 49",
+          "cost": 10
+        },
+        {
+          "index": 51,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 50",
+          "cost": 10
+        },
+        {
+          "index": 52,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 51",
+          "cost": 10
+        },
+        {
+          "index": 53,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 52",
+          "cost": 10
+        },
+        {
+          "index": 54,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 53",
+          "cost": 10
+        },
+        {
+          "index": 55,
+          "operation": "extract_root",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Square root extraction 54",
+          "cost": 10
+        },
+        {
+          "index": 56,
+          "operation": "subtract_one",
+          "operands": "1",
+          "result": "0",
+          "precision": "",
+          "annotation": "Subtract 1 to find the small increment 't'",
+          "cost": 1
+        },
+        {
+          "index": 57,
+          "operation": "power_of_two",
+          "operands": "54",
+          "result": "18014398509481984",
+          "precision": "",
+          "annotation": "2^54 multiplier for reversing the root divisions",
+          "cost": 0
+        },
+        {
+          "index": 58,
+          "operation": "final_multiplication",
+          "operands": "18014398509481984, 0, 0.4342944819",
+          "result": "0",
+          "precision": "",
+          "annotation": "log10(x) = 2^54 * t * M",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "newton-algebraic",
+      "order": 14,
+      "inputs": "y³ − 2y − 5 = 0, estimación inicial y₀ = 2, 3 sustituciones",
+      "historical_result": "2.0945510000",
+      "modern_reference": "2.0945514815",
+      "residual_error": "4.82e-07 (abs.)",
+      "note": "",
+      "step_count": 11,
+      "total_cost": 97,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_polynomial",
+          "operands": "—",
+          "result": "[-5, -2, 0, 1]",
+          "precision": "",
+          "annotation": "Coefficients of y^3 - 2y - 5 = 0",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "algebraic_expansion_step_1",
+          "operands": "2",
+          "result": "[-1, 10, 6, 1]",
+          "precision": "",
+          "annotation": "Expand P(var + 2.0) algebraically",
+          "cost": 30
+        },
+        {
+          "index": 3,
+          "operation": "linear_truncation_1",
+          "operands": "-1, 10",
+          "result": "0.1",
+          "precision": "",
+          "annotation": "Drop higher order terms to find next correction",
+          "cost": 2
+        },
+        {
+          "index": 4,
+          "operation": "human_rounding_1",
+          "operands": "0.1",
+          "result": "0.1",
+          "precision": "",
+          "annotation": "Round correction for manageable arithmetic",
+          "cost": 0
+        },
+        {
+          "index": 5,
+          "operation": "algebraic_expansion_step_2",
+          "operands": "0.1",
+          "result": "[0.061, 11.23, 6.3, 1]",
+          "precision": "",
+          "annotation": "Expand P(var + 0.1) algebraically",
+          "cost": 30
+        },
+        {
+          "index": 6,
+          "operation": "linear_truncation_2",
+          "operands": "0.061, 11.23",
+          "result": "-0.005431878896",
+          "precision": "",
+          "annotation": "Drop higher order terms to find next correction",
+          "cost": 2
+        },
+        {
+          "index": 7,
+          "operation": "human_rounding_2",
+          "operands": "-0.005431878896",
+          "result": "-0.0054",
+          "precision": "",
+          "annotation": "Round correction for manageable arithmetic",
+          "cost": 0
+        },
+        {
+          "index": 8,
+          "operation": "algebraic_expansion_step_3",
+          "operands": "-0.0054",
+          "result": "[0.000541550536, 11.16204748, 6.2838, 1]",
+          "precision": "",
+          "annotation": "Expand P(var + -0.0054) algebraically",
+          "cost": 30
+        },
+        {
+          "index": 9,
+          "operation": "linear_truncation_3",
+          "operands": "0.000541550536, 11.16204748",
+          "result": "-4.851713245e-05",
+          "precision": "",
+          "annotation": "Drop higher order terms to find next correction",
+          "cost": 2
+        },
+        {
+          "index": 10,
+          "operation": "human_rounding_3",
+          "operands": "-4.851713245e-05",
+          "result": "-4.9e-05",
+          "precision": "",
+          "annotation": "Round correction for manageable arithmetic",
+          "cost": 0
+        },
+        {
+          "index": 11,
+          "operation": "final_sum",
+          "operands": "—",
+          "result": "2.094551",
+          "precision": "",
+          "annotation": "Sum all corrections",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "slide-rule",
+      "order": 15,
+      "inputs": "a = 2,5, b = 3,2 (escalas C y D, lectura visual a 3 cifras)",
+      "historical_result": "8",
+      "modern_reference": "8",
+      "residual_error": "0 (en el caso exacto 2,5 × 3,2; resolución general ±0,5 %)",
+      "note": "",
+      "step_count": 5,
+      "total_cost": 4,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_problem",
+          "operands": "2.5, 3.2",
+          "result": "a=2.5, b=3.2",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "mental_normalization",
+          "operands": "2.5, 3.2",
+          "result": "norm_a=2.5, norm_b=3.2, powers=0",
+          "precision": "",
+          "annotation": "Mental arithmetic to find order of magnitude",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "align_c_index",
+          "operands": "2.5",
+          "result": "0.3979400087",
+          "precision": "",
+          "annotation": "Move C index to 'a' on D scale",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "read_cursor",
+          "operands": "0.903089987",
+          "result": "8",
+          "precision": "",
+          "annotation": "Read value from D scale visually (limited precision)",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "apply_magnitude",
+          "operands": "8, 0",
+          "result": "8",
+          "precision": "",
+          "annotation": "Apply mental magnitude to reading",
+          "cost": 1
+        }
+      ]
+    },
+    {
+      "id": "prony-cadastre",
+      "order": 16,
+      "inputs": "y₀ = 0, Δ¹ = 0,01, Δ² = −0,0001, Δ³ = 10⁻⁶, 5 pasos (solo sumas)",
+      "historical_result": "0.000000, 0.009901, 0.019704, 0.029410, 0.039020, 0.048535",
+      "modern_reference": "y₅ = 0.048535 (polinomio cúbico exacto)",
+      "residual_error": "0 (exacto en diferencias finitas)",
+      "note": "",
+      "step_count": 17,
+      "total_cost": 15,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_differences",
+          "operands": "0, 0.01, -0.0001, 1e-06",
+          "result": "y=0, d1=0.01, d2=-0.0001, d3=1e-06",
+          "precision": "",
+          "annotation": "Receive initial values from Tier 2 mathematicians",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "add_d3_to_d2_step_1",
+          "operands": "-0.0001, 1e-06",
+          "result": "-9.9e-05",
+          "precision": "",
+          "annotation": "d2 = d2 + d3",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "add_d2_to_d1_step_1",
+          "operands": "0.01, -9.9e-05",
+          "result": "0.009901",
+          "precision": "",
+          "annotation": "d1 = d1 + d2",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "add_d1_to_y_step_1",
+          "operands": "0, 0.009901",
+          "result": "0.009901",
+          "precision": "",
+          "annotation": "y = y + d1",
+          "cost": 1
+        },
+        {
+          "index": 5,
+          "operation": "add_d3_to_d2_step_2",
+          "operands": "-9.9e-05, 1e-06",
+          "result": "-9.8e-05",
+          "precision": "",
+          "annotation": "d2 = d2 + d3",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "add_d2_to_d1_step_2",
+          "operands": "0.009901, -9.8e-05",
+          "result": "0.009803",
+          "precision": "",
+          "annotation": "d1 = d1 + d2",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "add_d1_to_y_step_2",
+          "operands": "0.009901, 0.009803",
+          "result": "0.019704",
+          "precision": "",
+          "annotation": "y = y + d1",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "add_d3_to_d2_step_3",
+          "operands": "-9.8e-05, 1e-06",
+          "result": "-9.7e-05",
+          "precision": "",
+          "annotation": "d2 = d2 + d3",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "add_d2_to_d1_step_3",
+          "operands": "0.009803, -9.7e-05",
+          "result": "0.009706",
+          "precision": "",
+          "annotation": "d1 = d1 + d2",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "add_d1_to_y_step_3",
+          "operands": "0.019704, 0.009706",
+          "result": "0.02941",
+          "precision": "",
+          "annotation": "y = y + d1",
+          "cost": 1
+        },
+        {
+          "index": 11,
+          "operation": "add_d3_to_d2_step_4",
+          "operands": "-9.7e-05, 1e-06",
+          "result": "-9.6e-05",
+          "precision": "",
+          "annotation": "d2 = d2 + d3",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "add_d2_to_d1_step_4",
+          "operands": "0.009706, -9.6e-05",
+          "result": "0.00961",
+          "precision": "",
+          "annotation": "d1 = d1 + d2",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "add_d1_to_y_step_4",
+          "operands": "0.02941, 0.00961",
+          "result": "0.03902",
+          "precision": "",
+          "annotation": "y = y + d1",
+          "cost": 1
+        },
+        {
+          "index": 14,
+          "operation": "add_d3_to_d2_step_5",
+          "operands": "-9.6e-05, 1e-06",
+          "result": "-9.5e-05",
+          "precision": "",
+          "annotation": "d2 = d2 + d3",
+          "cost": 1
+        },
+        {
+          "index": 15,
+          "operation": "add_d2_to_d1_step_5",
+          "operands": "0.00961, -9.5e-05",
+          "result": "0.009515",
+          "precision": "",
+          "annotation": "d1 = d1 + d2",
+          "cost": 1
+        },
+        {
+          "index": 16,
+          "operation": "add_d1_to_y_step_5",
+          "operands": "0.03902, 0.009515",
+          "result": "0.048535",
+          "precision": "",
+          "annotation": "y = y + d1",
+          "cost": 1
+        },
+        {
+          "index": 17,
+          "operation": "submit_manuscript",
+          "operands": "—",
+          "result": "[0, 0.009901, 0.019704, 0.02941, 0.03902, 0.048535]",
+          "precision": "",
+          "annotation": "Hand results to Tier 1 for printing",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "babbage-engine",
+      "order": 17,
+      "inputs": "y = x² + x + 41; registros iniciales C₀ = 41, C₁ = 2, C₂ = 2; 5 ciclos",
+      "historical_result": "y(5) = 71",
+      "modern_reference": "5² + 5 + 41 = 71",
+      "residual_error": "0 (exacto)",
+      "note": "",
+      "step_count": 16,
+      "total_cost": 10,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_registers",
+          "operands": "41, 2, 2",
+          "result": "C0=41, C1=2, C2=2",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "even_to_odd",
+          "operands": "2",
+          "result": "43",
+          "precision": "",
+          "annotation": "Cycle 1, Step 1: C1 adds to C0",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "odd_to_even",
+          "operands": "2",
+          "result": "4",
+          "precision": "",
+          "annotation": "Cycle 1, Step 2: C2 adds to C1",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "print_result",
+          "operands": "—",
+          "result": "43",
+          "precision": "",
+          "annotation": "Result for x=1 is 43",
+          "cost": 0
+        },
+        {
+          "index": 5,
+          "operation": "even_to_odd",
+          "operands": "4",
+          "result": "47",
+          "precision": "",
+          "annotation": "Cycle 2, Step 1: C1 adds to C0",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "odd_to_even",
+          "operands": "2",
+          "result": "6",
+          "precision": "",
+          "annotation": "Cycle 2, Step 2: C2 adds to C1",
+          "cost": 1
+        },
+        {
+          "index": 7,
+          "operation": "print_result",
+          "operands": "—",
+          "result": "47",
+          "precision": "",
+          "annotation": "Result for x=2 is 47",
+          "cost": 0
+        },
+        {
+          "index": 8,
+          "operation": "even_to_odd",
+          "operands": "6",
+          "result": "53",
+          "precision": "",
+          "annotation": "Cycle 3, Step 1: C1 adds to C0",
+          "cost": 1
+        },
+        {
+          "index": 9,
+          "operation": "odd_to_even",
+          "operands": "2",
+          "result": "8",
+          "precision": "",
+          "annotation": "Cycle 3, Step 2: C2 adds to C1",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "print_result",
+          "operands": "—",
+          "result": "53",
+          "precision": "",
+          "annotation": "Result for x=3 is 53",
+          "cost": 0
+        },
+        {
+          "index": 11,
+          "operation": "even_to_odd",
+          "operands": "8",
+          "result": "61",
+          "precision": "",
+          "annotation": "Cycle 4, Step 1: C1 adds to C0",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "odd_to_even",
+          "operands": "2",
+          "result": "10",
+          "precision": "",
+          "annotation": "Cycle 4, Step 2: C2 adds to C1",
+          "cost": 1
+        },
+        {
+          "index": 13,
+          "operation": "print_result",
+          "operands": "—",
+          "result": "61",
+          "precision": "",
+          "annotation": "Result for x=4 is 61",
+          "cost": 0
+        },
+        {
+          "index": 14,
+          "operation": "even_to_odd",
+          "operands": "10",
+          "result": "71",
+          "precision": "",
+          "annotation": "Cycle 5, Step 1: C1 adds to C0",
+          "cost": 1
+        },
+        {
+          "index": 15,
+          "operation": "odd_to_even",
+          "operands": "2",
+          "result": "12",
+          "precision": "",
+          "annotation": "Cycle 5, Step 2: C2 adds to C1",
+          "cost": 1
+        },
+        {
+          "index": 16,
+          "operation": "print_result",
+          "operands": "—",
+          "result": "71",
+          "precision": "",
+          "annotation": "Result for x=5 is 71",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "galton-quincunx",
+      "order": 18,
+      "inputs": "100 municiones, 10 filas de clavos (semilla determinista 42)",
+      "historical_result": "casilleros = [0, 3, 2, 10, 25, 13, 22, 20, 5, 0, 0] (media muestral = 5.14)",
+      "modern_reference": "Binomial B(10; 0,5): media teórica = 5,00, σ = 1,58",
+      "residual_error": "Proceso estocástico (desvío muestral de media = 0.14)",
+      "note": "Se fija random.seed(42) únicamente para que la instantánea estática publicada sea reproducible.",
+      "step_count": 102,
+      "total_cost": 1000,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_quincunx",
+          "operands": "100, 10",
+          "result": "bins=[0, 3, 2, 10, 25, 13, 22, 20, 5, 0, 0]",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "drop_bean_0",
+          "operands": "—",
+          "result": "2",
+          "precision": "",
+          "annotation": "Bean 0 lands in bin 2",
+          "cost": 10
+        },
+        {
+          "index": 3,
+          "operation": "drop_bean_1",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 1 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 4,
+          "operation": "drop_bean_2",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 2 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 5,
+          "operation": "drop_bean_3",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 3 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 6,
+          "operation": "drop_bean_4",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 4 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 7,
+          "operation": "drop_bean_5",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 5 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 8,
+          "operation": "drop_bean_6",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 6 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 9,
+          "operation": "drop_bean_7",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 7 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 10,
+          "operation": "drop_bean_8",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 8 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 11,
+          "operation": "drop_bean_9",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 9 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 12,
+          "operation": "drop_bean_10",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 10 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 13,
+          "operation": "drop_bean_11",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 11 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 14,
+          "operation": "drop_bean_12",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 12 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 15,
+          "operation": "drop_bean_13",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 13 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 16,
+          "operation": "drop_bean_14",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 14 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 17,
+          "operation": "drop_bean_15",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Bean 15 lands in bin 1",
+          "cost": 10
+        },
+        {
+          "index": 18,
+          "operation": "drop_bean_16",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 16 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 19,
+          "operation": "drop_bean_17",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 17 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 20,
+          "operation": "drop_bean_18",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 18 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 21,
+          "operation": "drop_bean_19",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 19 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 22,
+          "operation": "drop_bean_20",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 20 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 23,
+          "operation": "drop_bean_21",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 21 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 24,
+          "operation": "drop_bean_22",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 22 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 25,
+          "operation": "drop_bean_23",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Bean 23 lands in bin 1",
+          "cost": 10
+        },
+        {
+          "index": 26,
+          "operation": "drop_bean_24",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 24 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 27,
+          "operation": "drop_bean_25",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 25 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 28,
+          "operation": "drop_bean_26",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 26 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 29,
+          "operation": "drop_bean_27",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 27 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 30,
+          "operation": "drop_bean_28",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 28 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 31,
+          "operation": "drop_bean_29",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 29 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 32,
+          "operation": "drop_bean_30",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 30 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 33,
+          "operation": "drop_bean_31",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 31 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 34,
+          "operation": "drop_bean_32",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 32 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 35,
+          "operation": "drop_bean_33",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 33 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 36,
+          "operation": "drop_bean_34",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 34 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 37,
+          "operation": "drop_bean_35",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 35 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 38,
+          "operation": "drop_bean_36",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 36 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 39,
+          "operation": "drop_bean_37",
+          "operands": "—",
+          "result": "8",
+          "precision": "",
+          "annotation": "Bean 37 lands in bin 8",
+          "cost": 10
+        },
+        {
+          "index": 40,
+          "operation": "drop_bean_38",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 38 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 41,
+          "operation": "drop_bean_39",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 39 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 42,
+          "operation": "drop_bean_40",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 40 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 43,
+          "operation": "drop_bean_41",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 41 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 44,
+          "operation": "drop_bean_42",
+          "operands": "—",
+          "result": "2",
+          "precision": "",
+          "annotation": "Bean 42 lands in bin 2",
+          "cost": 10
+        },
+        {
+          "index": 45,
+          "operation": "drop_bean_43",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 43 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 46,
+          "operation": "drop_bean_44",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 44 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 47,
+          "operation": "drop_bean_45",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 45 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 48,
+          "operation": "drop_bean_46",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 46 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 49,
+          "operation": "drop_bean_47",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 47 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 50,
+          "operation": "drop_bean_48",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 48 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 51,
+          "operation": "drop_bean_49",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 49 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 52,
+          "operation": "drop_bean_50",
+          "operands": "—",
+          "result": "8",
+          "precision": "",
+          "annotation": "Bean 50 lands in bin 8",
+          "cost": 10
+        },
+        {
+          "index": 53,
+          "operation": "drop_bean_51",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 51 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 54,
+          "operation": "drop_bean_52",
+          "operands": "—",
+          "result": "1",
+          "precision": "",
+          "annotation": "Bean 52 lands in bin 1",
+          "cost": 10
+        },
+        {
+          "index": 55,
+          "operation": "drop_bean_53",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 53 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 56,
+          "operation": "drop_bean_54",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 54 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 57,
+          "operation": "drop_bean_55",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 55 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 58,
+          "operation": "drop_bean_56",
+          "operands": "—",
+          "result": "8",
+          "precision": "",
+          "annotation": "Bean 56 lands in bin 8",
+          "cost": 10
+        },
+        {
+          "index": 59,
+          "operation": "drop_bean_57",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 57 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 60,
+          "operation": "drop_bean_58",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 58 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 61,
+          "operation": "drop_bean_59",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 59 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 62,
+          "operation": "drop_bean_60",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 60 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 63,
+          "operation": "drop_bean_61",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 61 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 64,
+          "operation": "drop_bean_62",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 62 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 65,
+          "operation": "drop_bean_63",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 63 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 66,
+          "operation": "drop_bean_64",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 64 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 67,
+          "operation": "drop_bean_65",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 65 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 68,
+          "operation": "drop_bean_66",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 66 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 69,
+          "operation": "drop_bean_67",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 67 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 70,
+          "operation": "drop_bean_68",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 68 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 71,
+          "operation": "drop_bean_69",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 69 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 72,
+          "operation": "drop_bean_70",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 70 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 73,
+          "operation": "drop_bean_71",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 71 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 74,
+          "operation": "drop_bean_72",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 72 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 75,
+          "operation": "drop_bean_73",
+          "operands": "—",
+          "result": "8",
+          "precision": "",
+          "annotation": "Bean 73 lands in bin 8",
+          "cost": 10
+        },
+        {
+          "index": 76,
+          "operation": "drop_bean_74",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 74 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 77,
+          "operation": "drop_bean_75",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 75 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 78,
+          "operation": "drop_bean_76",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 76 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 79,
+          "operation": "drop_bean_77",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 77 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 80,
+          "operation": "drop_bean_78",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 78 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 81,
+          "operation": "drop_bean_79",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 79 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 82,
+          "operation": "drop_bean_80",
+          "operands": "—",
+          "result": "8",
+          "precision": "",
+          "annotation": "Bean 80 lands in bin 8",
+          "cost": 10
+        },
+        {
+          "index": 83,
+          "operation": "drop_bean_81",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 81 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 84,
+          "operation": "drop_bean_82",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 82 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 85,
+          "operation": "drop_bean_83",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 83 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 86,
+          "operation": "drop_bean_84",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 84 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 87,
+          "operation": "drop_bean_85",
+          "operands": "—",
+          "result": "3",
+          "precision": "",
+          "annotation": "Bean 85 lands in bin 3",
+          "cost": 10
+        },
+        {
+          "index": 88,
+          "operation": "drop_bean_86",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 86 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 89,
+          "operation": "drop_bean_87",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 87 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 90,
+          "operation": "drop_bean_88",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 88 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 91,
+          "operation": "drop_bean_89",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 89 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 92,
+          "operation": "drop_bean_90",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 90 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 93,
+          "operation": "drop_bean_91",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 91 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 94,
+          "operation": "drop_bean_92",
+          "operands": "—",
+          "result": "4",
+          "precision": "",
+          "annotation": "Bean 92 lands in bin 4",
+          "cost": 10
+        },
+        {
+          "index": 95,
+          "operation": "drop_bean_93",
+          "operands": "—",
+          "result": "7",
+          "precision": "",
+          "annotation": "Bean 93 lands in bin 7",
+          "cost": 10
+        },
+        {
+          "index": 96,
+          "operation": "drop_bean_94",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 94 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 97,
+          "operation": "drop_bean_95",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 95 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 98,
+          "operation": "drop_bean_96",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 96 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 99,
+          "operation": "drop_bean_97",
+          "operands": "—",
+          "result": "5",
+          "precision": "",
+          "annotation": "Bean 97 lands in bin 5",
+          "cost": 10
+        },
+        {
+          "index": 100,
+          "operation": "drop_bean_98",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 98 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 101,
+          "operation": "drop_bean_99",
+          "operands": "—",
+          "result": "6",
+          "precision": "",
+          "annotation": "Bean 99 lands in bin 6",
+          "cost": 10
+        },
+        {
+          "index": 102,
+          "operation": "read_distribution",
+          "operands": "—",
+          "result": "[0, 3, 2, 10, 25, 13, 22, 20, 5, 0, 0]",
+          "precision": "",
+          "annotation": "Final mechanical distribution of beans",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "shanks-pi",
+      "order": 19,
+      "inputs": "Fórmula de Machin en enteros escalados; 20 decimales (+ 10 dígitos de guarda)",
+      "historical_result": "3.14159265358979323846",
+      "modern_reference": "3.14159265358979323846",
+      "residual_error": "0 en los 20 decimales",
+      "note": "El módulo reconstruye el esquema aritmético en enteros de Machin empleado por Shanks; el error histórico documentado de Shanks ocurrió en el decimal 528 (detectado por D. F. Ferguson en 1944).",
+      "step_count": 55,
+      "total_cost": 78,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_scale",
+          "operands": "20, 10",
+          "result": "1000000000000000000000000000000",
+          "precision": "",
+          "annotation": "Establish base scale (10^digits+guard) to use integer arithmetic",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "series_1_term_3",
+          "operands": "—",
+          "result": "2666666666666666666666666666",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 3",
+          "cost": 2
+        },
+        {
+          "index": 3,
+          "operation": "series_1_sub_3",
+          "operands": "200000000000000000000000000000, 2666666666666666666666666666",
+          "result": "197333333333333333333333333334",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 4,
+          "operation": "series_1_term_5",
+          "operands": "—",
+          "result": "64000000000000000000000000",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 5",
+          "cost": 2
+        },
+        {
+          "index": 5,
+          "operation": "series_1_add_5",
+          "operands": "197333333333333333333333333334, 64000000000000000000000000",
+          "result": "197397333333333333333333333334",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 6,
+          "operation": "series_1_term_7",
+          "operands": "—",
+          "result": "1828571428571428571428571",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 7",
+          "cost": 2
+        },
+        {
+          "index": 7,
+          "operation": "series_1_sub_7",
+          "operands": "197397333333333333333333333334, 1828571428571428571428571",
+          "result": "197395504761904761904761904763",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 8,
+          "operation": "series_1_term_9",
+          "operands": "—",
+          "result": "56888888888888888888888",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 9",
+          "cost": 2
+        },
+        {
+          "index": 9,
+          "operation": "series_1_add_9",
+          "operands": "197395504761904761904761904763, 56888888888888888888888",
+          "result": "197395561650793650793650793651",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 10,
+          "operation": "series_1_term_11",
+          "operands": "—",
+          "result": "1861818181818181818181",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 11",
+          "cost": 2
+        },
+        {
+          "index": 11,
+          "operation": "series_1_sub_11",
+          "operands": "197395561650793650793650793651, 1861818181818181818181",
+          "result": "197395559788975468975468975470",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 12,
+          "operation": "series_1_term_13",
+          "operands": "—",
+          "result": "63015384615384615384",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 13",
+          "cost": 2
+        },
+        {
+          "index": 13,
+          "operation": "series_1_add_13",
+          "operands": "197395559788975468975468975470, 63015384615384615384",
+          "result": "197395559851990853590853590854",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 14,
+          "operation": "series_1_term_15",
+          "operands": "—",
+          "result": "2184533333333333333",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 15",
+          "cost": 2
+        },
+        {
+          "index": 15,
+          "operation": "series_1_sub_15",
+          "operands": "197395559851990853590853590854, 2184533333333333333",
+          "result": "197395559849806320257520257521",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 16,
+          "operation": "series_1_term_17",
+          "operands": "—",
+          "result": "77101176470588235",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 17",
+          "cost": 2
+        },
+        {
+          "index": 17,
+          "operation": "series_1_add_17",
+          "operands": "197395559849806320257520257521, 77101176470588235",
+          "result": "197395559849883421433990845756",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 18,
+          "operation": "series_1_term_19",
+          "operands": "—",
+          "result": "2759410526315789",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 19",
+          "cost": 2
+        },
+        {
+          "index": 19,
+          "operation": "series_1_sub_19",
+          "operands": "197395559849883421433990845756, 2759410526315789",
+          "result": "197395559849880662023464529967",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 20,
+          "operation": "series_1_term_21",
+          "operands": "—",
+          "result": "99864380952380",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 21",
+          "cost": 2
+        },
+        {
+          "index": 21,
+          "operation": "series_1_add_21",
+          "operands": "197395559849880662023464529967, 99864380952380",
+          "result": "197395559849880761887845482347",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 22,
+          "operation": "series_1_term_23",
+          "operands": "—",
+          "result": "3647220869565",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 23",
+          "cost": 2
+        },
+        {
+          "index": 23,
+          "operation": "series_1_sub_23",
+          "operands": "197395559849880761887845482347, 3647220869565",
+          "result": "197395559849880758240624612782",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 24,
+          "operation": "series_1_term_25",
+          "operands": "—",
+          "result": "134217728000",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 25",
+          "cost": 2
+        },
+        {
+          "index": 25,
+          "operation": "series_1_add_25",
+          "operands": "197395559849880758240624612782, 134217728000",
+          "result": "197395559849880758374842340782",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 26,
+          "operation": "series_1_term_27",
+          "operands": "—",
+          "result": "4971026962",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 27",
+          "cost": 2
+        },
+        {
+          "index": 27,
+          "operation": "series_1_sub_27",
+          "operands": "197395559849880758374842340782, 4971026962",
+          "result": "197395559849880758369871313820",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 28,
+          "operation": "series_1_term_29",
+          "operands": "—",
+          "result": "185127900",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 29",
+          "cost": 2
+        },
+        {
+          "index": 29,
+          "operation": "series_1_add_29",
+          "operands": "197395559849880758369871313820, 185127900",
+          "result": "197395559849880758370056441720",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 30,
+          "operation": "series_1_term_31",
+          "operands": "—",
+          "result": "6927366",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 31",
+          "cost": 2
+        },
+        {
+          "index": 31,
+          "operation": "series_1_sub_31",
+          "operands": "197395559849880758370056441720, 6927366",
+          "result": "197395559849880758370049514354",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 32,
+          "operation": "series_1_term_33",
+          "operands": "—",
+          "result": "260301",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 33",
+          "cost": 2
+        },
+        {
+          "index": 33,
+          "operation": "series_1_add_33",
+          "operands": "197395559849880758370049514354, 260301",
+          "result": "197395559849880758370049774655",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 34,
+          "operation": "series_1_term_35",
+          "operands": "—",
+          "result": "9817",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 35",
+          "cost": 2
+        },
+        {
+          "index": 35,
+          "operation": "series_1_sub_35",
+          "operands": "197395559849880758370049774655, 9817",
+          "result": "197395559849880758370049764838",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 36,
+          "operation": "series_1_term_37",
+          "operands": "—",
+          "result": "371",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 37",
+          "cost": 2
+        },
+        {
+          "index": 37,
+          "operation": "series_1_add_37",
+          "operands": "197395559849880758370049764838, 371",
+          "result": "197395559849880758370049765209",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 38,
+          "operation": "series_1_term_39",
+          "operands": "—",
+          "result": "14",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 39",
+          "cost": 2
+        },
+        {
+          "index": 39,
+          "operation": "series_1_sub_39",
+          "operands": "197395559849880758370049765209, 14",
+          "result": "197395559849880758370049765195",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 40,
+          "operation": "series_1_term_41",
+          "operands": "—",
+          "result": "0",
+          "precision": "",
+          "annotation": "Divide previous term by 25, then by 41",
+          "cost": 2
+        },
+        {
+          "index": 41,
+          "operation": "series_1_add_41",
+          "operands": "197395559849880758370049765195, 0",
+          "result": "197395559849880758370049765195",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 42,
+          "operation": "series_1_mult_16",
+          "operands": "197395559849880758370049765195",
+          "result": "3158328957598092133920796243120",
+          "precision": "",
+          "annotation": "Multiply Series 1 sum by 16",
+          "cost": 1
+        },
+        {
+          "index": 43,
+          "operation": "series_2_term_3",
+          "operands": "—",
+          "result": "24416591787083803627411",
+          "precision": "",
+          "annotation": "Divide previous term by 57121, then by 3",
+          "cost": 2
+        },
+        {
+          "index": 44,
+          "operation": "series_2_sub_3",
+          "operands": "4184100418410041841004184100, 24416591787083803627411",
+          "result": "4184076001818254757200556689",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 45,
+          "operation": "series_2_term_5",
+          "operands": "—",
+          "result": "256472314424647365",
+          "precision": "",
+          "annotation": "Divide previous term by 57121, then by 5",
+          "cost": 2
+        },
+        {
+          "index": 46,
+          "operation": "series_2_add_5",
+          "operands": "4184076001818254757200556689, 256472314424647365",
+          "result": "4184076002074727071625204054",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 47,
+          "operation": "series_2_term_7",
+          "operands": "—",
+          "result": "3207130657784",
+          "precision": "",
+          "annotation": "Divide previous term by 57121, then by 7",
+          "cost": 2
+        },
+        {
+          "index": 48,
+          "operation": "series_2_sub_7",
+          "operands": "4184076002074727071625204054, 3207130657784",
+          "result": "4184076002074723864494546270",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 49,
+          "operation": "series_2_term_9",
+          "operands": "—",
+          "result": "43669315",
+          "precision": "",
+          "annotation": "Divide previous term by 57121, then by 9",
+          "cost": 2
+        },
+        {
+          "index": 50,
+          "operation": "series_2_add_9",
+          "operands": "4184076002074723864494546270, 43669315",
+          "result": "4184076002074723864538215585",
+          "precision": "",
+          "annotation": "Add alternating term",
+          "cost": 1
+        },
+        {
+          "index": 51,
+          "operation": "series_2_term_11",
+          "operands": "—",
+          "result": "625",
+          "precision": "",
+          "annotation": "Divide previous term by 57121, then by 11",
+          "cost": 2
+        },
+        {
+          "index": 52,
+          "operation": "series_2_sub_11",
+          "operands": "4184076002074723864538215585, 625",
+          "result": "4184076002074723864538214960",
+          "precision": "",
+          "annotation": "Subtract alternating term",
+          "cost": 1
+        },
+        {
+          "index": 53,
+          "operation": "series_2_mult_4",
+          "operands": "4184076002074723864538214960",
+          "result": "16736304008298895458152859840",
+          "precision": "",
+          "annotation": "Multiply Series 2 sum by 4",
+          "cost": 1
+        },
+        {
+          "index": 54,
+          "operation": "combine_series",
+          "operands": "3158328957598092133920796243120, 16736304008298895458152859840",
+          "result": "3141592653589793238462643383280",
+          "precision": "",
+          "annotation": "pi_scaled = sum_5 - sum_239",
+          "cost": 1
+        },
+        {
+          "index": 55,
+          "operation": "format_result",
+          "operands": "—",
+          "result": "3.14159265358979323846",
+          "precision": "",
+          "annotation": "Remove guard digits and place decimal",
+          "cost": 0
+        }
+      ]
+    },
+    {
+      "id": "runge-kutta",
+      "order": 20,
+      "inputs": "dy/dx = y, y₀ = 1,0, paso h = 0,1, redondeo fijo a 5 decimales",
+      "historical_result": "1.10517",
+      "modern_reference": "e^0,1 ≈ 1.1051709181",
+      "residual_error": "9.18e-07 (abs.)",
+      "note": "",
+      "step_count": 7,
+      "total_cost": 16,
+      "steps": [
+        {
+          "index": 1,
+          "operation": "init_worksheet",
+          "operands": "1, 0.1",
+          "result": "y=1, h=0.1",
+          "precision": "",
+          "annotation": "",
+          "cost": 0
+        },
+        {
+          "index": 2,
+          "operation": "delta_prime",
+          "operands": "1, 0.1",
+          "result": "0.1",
+          "precision": "",
+          "annotation": "Δ' = f(x, y) * h",
+          "cost": 1
+        },
+        {
+          "index": 3,
+          "operation": "delta_double_prime",
+          "operands": "1.05, 0.1",
+          "result": "0.105",
+          "precision": "",
+          "annotation": "Δ'' = f(x+h/2, y+Δ'/2) * h",
+          "cost": 3
+        },
+        {
+          "index": 4,
+          "operation": "delta_triple_prime",
+          "operands": "1.0525, 0.1",
+          "result": "0.10525",
+          "precision": "",
+          "annotation": "Δ''' = f(x+h/2, y+Δ''/2) * h",
+          "cost": 3
+        },
+        {
+          "index": 5,
+          "operation": "delta_quad_prime",
+          "operands": "1.10525, 0.1",
+          "result": "0.11052",
+          "precision": "",
+          "annotation": "Δ'''' = f(x+h, y+Δ''') * h",
+          "cost": 2
+        },
+        {
+          "index": 6,
+          "operation": "accumulation",
+          "operands": "0.1, 0.105, 0.10525, 0.11052",
+          "result": "0.10517",
+          "precision": "",
+          "annotation": "Δy = (Δ' + 2Δ'' + 2Δ''' + Δ'''') / 6",
+          "cost": 6
+        },
+        {
+          "index": 7,
+          "operation": "final_state",
+          "operands": "1, 0.10517",
+          "result": "1.10517",
+          "precision": "",
+          "annotation": "y_new = y + Δy",
+          "cost": 1
+        }
+      ]
+    }
+  ]
+}
